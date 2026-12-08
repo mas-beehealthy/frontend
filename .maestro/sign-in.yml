@@ -1,0 +1,90 @@
+# Auth: wrong password, correct password, relaunch persistence, sign-out.
+#
+# Scenario `workspace` gives Avery a confirmed `Pantry Market` receipt, which is
+# what Home must show after a successful sign-in.
+appId: com.beehealthy.app.e2e
+tags:
+  - smoke
+  - regression
+env:
+  EMAIL: avery@example.test
+  WRONG_PASSWORD: not-the-fixture-password
+  PASSWORD: BeeHealthy-E2E-123!
+---
+# The fixture owns all state. Reset before launch so the real session bootstrap
+# (SecureStore cookie -> GET /api/auth/get-session) sees a signed-out account.
+# `clearState` alone is not enough on iOS: reinstalling leaves keychain items.
+- stopApp
+- runScript:
+    file: support/reset.js
+    env:
+      SCENARIO: workspace
+- assertTrue:
+    condition: ${output.reset.ok === true}
+    label: Fixture accepted the scenario reset (POST /__e2e/reset)
+- assertTrue:
+    condition: ${output.reset.scenario === output.reset.requested}
+    label: Fixture echoed the requested scenario
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible: Welcome back
+    timeout: 30000
+- assertVisible: 'Sign in to your BeeHealthy account\.'
+- assertNotVisible:
+    id: home-screen
+
+# Wrong password: stays on sign-in and shows the Better Auth error.
+- tapOn:
+    id: sign-in-email
+- inputText: ${EMAIL}
+- tapOn:
+    id: sign-in-password
+- inputText:
+    text: ${WRONG_PASSWORD}
+    label: Enter a deliberately wrong password
+- runFlow: support/submit-sign-in.yaml
+- extendedWaitUntil:
+    visible: Invalid email or password
+    timeout: 20000
+- assertVisible: Welcome back
+- assertNotVisible:
+    id: home-screen
+
+# Correct password: Home shows the latest confirmed receipt.
+- tapOn:
+    id: sign-in-password
+- eraseText
+- inputText:
+    text: ${PASSWORD}
+    label: Enter the synthetic fixture password
+- runFlow: support/submit-sign-in.yaml
+- runFlow: support/decline-password-save.yaml
+- extendedWaitUntil:
+    visible: Open latest receipt from Pantry Market
+    timeout: 30000
+- assertVisible:
+    id: home-screen
+- assertNotVisible: Welcome back
+
+# Relaunch without clearing state: the stored session cookie still
+# authenticates, so the app resumes on Home rather than sign-in.
+- launchApp
+- extendedWaitUntil:
+    visible: Open latest receipt from Pantry Market
+    timeout: 30000
+- assertNotVisible: Welcome back
+
+# Sign out from Profile revokes the session and returns to sign-in.
+- tapOn:
+    id: home-profile-link
+- extendedWaitUntil:
+    visible: Sign out
+    timeout: 20000
+- tapOn: Sign out
+- extendedWaitUntil:
+    visible: Welcome back
+    timeout: 30000
+- assertVisible: 'Sign in to your BeeHealthy account\.'
+- assertNotVisible:
+    id: home-screen

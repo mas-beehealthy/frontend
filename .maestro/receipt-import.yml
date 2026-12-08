@@ -1,0 +1,137 @@
+# Scan -> match -> confirm -> inventory.
+#
+# Scenario `empty`: no receipts, so the imported receipt is the only one.
+# Launches with the camera denied to exercise Scan's "Import photo" fallback and
+# the real OS photo picker, then follows the parsed receipt through food
+# matching and confirmation into Pantry.
+appId: com.beehealthy.app.e2e
+tags:
+  - regression
+---
+- stopApp
+- runScript:
+    file: support/reset.js
+    env:
+      SCENARIO: empty
+- assertTrue:
+    condition: ${output.reset.ok === true}
+    label: Fixture accepted the scenario reset (POST /__e2e/reset)
+- assertTrue:
+    condition: ${output.reset.scenario === output.reset.requested}
+    label: Fixture echoed the requested scenario
+# Seed the device gallery before launch. Media survives app reinstalls, so the
+# dedicated device accumulates identical copies; support/pick-receipt.yaml
+# selects a fixture copy rather than a stock photo.
+- addMedia:
+    - './assets/synthetic-receipt.jpg'
+- launchApp:
+    clearState: true
+    permissions:
+      camera: deny
+- extendedWaitUntil:
+    visible: Welcome back
+    timeout: 30000
+- runFlow: support/login.yaml
+- extendedWaitUntil:
+    visible: 'Pantry(, tab, .*)?'
+    timeout: 20000
+
+# Denied camera: Scan explains the permission state and offers the import
+# fallback instead of a live viewfinder.
+- tapOn:
+    id: home-scan-link
+- extendedWaitUntil:
+    visible: Camera access
+    timeout: 20000
+- assertVisible: 'Allow camera access to photograph receipts here, or import a photo you already took\.'
+- assertNotVisible: 'Fit the whole receipt inside the frame'
+- runFlow: support/pick-receipt.yaml
+
+# Upload allocation -> signed PUT -> parse -> status poll -> populated draft.
+# Several round trips plus the fixture's 1s retry hint: wait on the outcome.
+- extendedWaitUntil:
+    visible: 'Read 1 item, 1 needs a check'
+    timeout: 60000
+- assertVisible: Review receipt
+- assertVisible: Retake
+- tapOn: Review receipt
+- extendedWaitUntil:
+    visible: 'Review receipt'
+    timeout: 30000
+- assertVisible: '1 item needs a check'
+- assertVisible: 'OAT SNK, Unmatched'
+
+# Match the parsed line to the `Oat cereal` reference food.
+- tapOn: Review next
+- extendedWaitUntil:
+    visible: Edit item
+    timeout: 20000
+- tapOn: Choose food
+- extendedWaitUntil:
+    visible: Choose a food
+    timeout: 20000
+# The search opens prefilled with the receipt text; replace it with a term the
+# fixture's food search answers.
+- tapOn: Clear search
+- tapOn: Search foods
+- inputText: oat
+- extendedWaitUntil:
+    visible: 'Oat cereal.*'
+    timeout: 20000
+- tapOn: 'Oat cereal.*'
+- extendedWaitUntil:
+    visible: Oat cereal
+    timeout: 20000
+- tapOn: Done
+- assertVisible: 'All items look good'
+- assertVisible: 'OAT SNK, Oat cereal'
+
+# Confirmation is server-authoritative: the success view only renders after
+# the API returns a confirmed receipt.
+- tapOn: 'Confirm & add to pantry'
+- extendedWaitUntil:
+    visible: Receipt saved
+    timeout: 30000
+- assertVisible: 'Your pantry was updated from these items\.'
+- assertVisible: Fixture Grocer
+- assertVisible: '1 item'
+- assertVisible: '\$4\.00'
+
+# Confirmed, read-only detail with the original image.
+- tapOn: View receipt
+- extendedWaitUntil:
+    visible: Receipt details
+    timeout: 30000
+- assertVisible: Fixture Grocer
+- assertVisible: 'Jan 15 · 1 item'
+- assertVisible: 'Read-only · confirmed receipts can.t be edited\. Edit your pantry to change these items\.'
+- assertVisible: Original receipt image
+- scrollUntilVisible:
+    element:
+      text: Receipt total
+    direction: DOWN
+- assertVisible: OAT SNK
+- assertVisible: '×2'
+- assertVisible: '\$4\.00'
+- assertVisible: 'Delete receipt'
+
+# In-app navigation back to the tabs: detail -> (history) -> tabs, then Home.
+- tapOn: Go back
+- runFlow:
+    when:
+      visible: 'Confirmed runs, plus anything still in review\.'
+    commands:
+      - tapOn: Go back
+- tapOn: 'Home(, tab, .*)?'
+- extendedWaitUntil:
+    visible: Open latest receipt from Fixture Grocer
+    timeout: 30000
+- assertVisible: '1 item available.*'
+
+# Pantry holds the confirmed line, linked to the catalog food.
+- tapOn: 'Pantry(, tab, .*)?'
+- extendedWaitUntil:
+    visible: 'Qty: 2'
+    timeout: 30000
+- assertVisible: OAT SNK
+- assertVisible: Oat cereal

@@ -1,0 +1,84 @@
+# Auth: sign-up with a too-short password, then a valid one into empty state.
+#
+# Blair is created by the sign-up form itself (no test login endpoint) and has
+# separate, empty account state in every scenario.
+appId: com.beehealthy.app.e2e
+tags:
+  - smoke
+  - regression
+env:
+  NAME: Blair QA
+  EMAIL: blair@example.test
+  SHORT_PASSWORD: short
+  PASSWORD: BeeHealthy-E2E-123!
+---
+- stopApp
+- runScript:
+    file: support/reset.js
+    env:
+      SCENARIO: workspace
+- assertTrue:
+    condition: ${output.reset.ok === true}
+    label: Fixture accepted the scenario reset (POST /__e2e/reset)
+- assertTrue:
+    condition: ${output.reset.scenario === output.reset.requested}
+    label: Fixture echoed the requested scenario
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible: Welcome back
+    timeout: 30000
+- tapOn: 'No account yet\? Create one'
+- extendedWaitUntil:
+    visible:
+      id: sign-up-name
+    timeout: 20000
+- assertVisible: 'Create your account'
+- assertVisible: 'Track receipts, pantry, and swaps\.'
+
+# Under 8 characters: the client mirrors the documented bound and keeps the
+# submit button disabled.
+- tapOn:
+    id: sign-up-name
+- inputText: ${NAME}
+- tapOn:
+    id: sign-up-email
+- inputText: ${EMAIL}
+- tapOn:
+    id: sign-up-password
+- inputText:
+    text: ${SHORT_PASSWORD}
+    label: Enter a too-short password
+- runFlow:
+    file: support/dismiss-keyboard.yaml
+    env:
+      ANCHOR: Create your account
+- assertVisible: 'Password must be at least 8 characters\.'
+- assertVisible:
+    text: Create account
+    enabled: false
+
+# Valid password: the server session opens Home, and the new account's
+# Pantry is empty.
+- tapOn:
+    id: sign-up-password
+- eraseText: 5
+- inputText:
+    text: ${PASSWORD}
+    label: Enter the synthetic fixture password
+- runFlow:
+    file: support/dismiss-keyboard.yaml
+    env:
+      ANCHOR: Create your account
+- tapOn: Create account
+- runFlow: support/decline-password-save.yaml
+- extendedWaitUntil:
+    visible:
+      id: home-screen
+    timeout: 30000
+- assertVisible: 'A fresh perspective\.'
+- assertNotVisible: Welcome back
+- tapOn: 'Pantry(, tab, .*)?'
+- extendedWaitUntil:
+    visible: 'Your pantry is empty\.'
+    timeout: 20000

@@ -1,0 +1,87 @@
+# Pantry: edit quantity/use-by, partial consume, remove.
+#
+# Scenario `workspace`: Avery's only available row is `Rolled oats` (Qty: 3),
+# linked to the confirmed `Pantry Market` receipt, so Home's basket derives
+# from that single row.
+appId: com.beehealthy.app.e2e
+tags:
+  - regression
+---
+- stopApp
+- runScript:
+    file: support/reset.js
+    env:
+      SCENARIO: workspace
+- assertTrue:
+    condition: ${output.reset.ok === true}
+    label: Fixture accepted the scenario reset (POST /__e2e/reset)
+- assertTrue:
+    condition: ${output.reset.scenario === output.reset.requested}
+    label: Fixture echoed the requested scenario
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible: Welcome back
+    timeout: 30000
+- runFlow: support/login.yaml
+- tapOn: 'Pantry(, tab, .*)?'
+- extendedWaitUntil:
+    visible: 'Qty: 3'
+    timeout: 30000
+- assertVisible: Rolled oats
+
+# Edit: absolute quantity PATCH plus a use-by date. Tapping a field focuses it
+# with the caret after its short value, so eraseText clears it first.
+- tapOn: 'Edit Rolled oats'
+- tapOn:
+    id: 'pantry-edit-qty-.*'
+- eraseText
+- inputText: '4'
+- tapOn:
+    id: 'pantry-edit-expiry-.*'
+- eraseText
+- inputText: '2030-06-15'
+- runFlow:
+    file: support/dismiss-keyboard.yaml
+    env:
+      ANCHOR: 'What you have on hand, kept in sync\.'
+- tapOn: 'Save changes to Rolled oats'
+- extendedWaitUntil:
+    visible: 'Qty: 4'
+    timeout: 30000
+- assertVisible: 'Use by 2030-06-15'
+
+# Persisted server-side: leaving and reopening shows the same values.
+- tapOn: 'Home(, tab, .*)?'
+- tapOn: 'Pantry(, tab, .*)?'
+- extendedWaitUntil:
+    visible: 'Qty: 4'
+    timeout: 30000
+- assertVisible: 'Use by 2030-06-15'
+
+# Partial consume: 4 -> 2.5 (decimal string, never replayed automatically).
+- tapOn: 'Quantity to use up from Rolled oats'
+- inputText: '1.5'
+- runFlow:
+    file: support/dismiss-keyboard.yaml
+    env:
+      ANCHOR: 'What you have on hand, kept in sync\.'
+- tapOn: 'Use up quantity of Rolled oats'
+- extendedWaitUntil:
+    visible: 'Qty: 2\.5'
+    timeout: 30000
+
+# Home's basket counts available rows: one before removal, cleared after.
+- tapOn: 'Home(, tab, .*)?'
+- extendedWaitUntil:
+    visible: '1 item available.*'
+    timeout: 30000
+- tapOn: 'Pantry(, tab, .*)?'
+- tapOn: 'Remove Rolled oats'
+- extendedWaitUntil:
+    visible: 'Your pantry is empty\.'
+    timeout: 30000
+- tapOn: 'Home(, tab, .*)?'
+- extendedWaitUntil:
+    visible: '0 items available.*'
+    timeout: 30000

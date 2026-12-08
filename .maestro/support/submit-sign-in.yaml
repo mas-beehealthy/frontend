@@ -1,0 +1,15 @@
+appId: com.beehealthy.app.e2e
+---
+# The password field's real submit action avoids tapping through the iOS keyboard.
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - tapOn:
+          id: Go
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - hideKeyboard
+      - tapOn: Sign in

@@ -1,0 +1,119 @@
+# Profile: read-only identity, saved preferences, reset cancel/accept.
+#
+# Scenario `workspace`: Avery's profile defaults are timezone `UTC` with empty
+# dietary/exclusion fields. Reset restores those defaults and never changes
+# name or email.
+appId: com.beehealthy.app.e2e
+tags:
+  - regression
+---
+- stopApp
+- runScript:
+    file: support/reset.js
+    env:
+      SCENARIO: workspace
+- assertTrue:
+    condition: ${output.reset.ok === true}
+    label: Fixture accepted the scenario reset (POST /__e2e/reset)
+- assertTrue:
+    condition: ${output.reset.scenario === output.reset.requested}
+    label: Fixture echoed the requested scenario
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible: Welcome back
+    timeout: 30000
+- runFlow: support/login.yaml
+- tapOn:
+    id: home-profile-link
+- extendedWaitUntil:
+    visible: 'Avery QA'
+    timeout: 30000
+- assertVisible: 'avery@example\.test'
+- assertVisible: 'Read only'
+
+# Save timezone, dietary preference and excluded ingredient.
+- scrollUntilVisible:
+    element:
+      id: profile-timezone
+    direction: DOWN
+- tapOn:
+    id: profile-timezone
+- eraseText
+- inputText: 'America/Chicago'
+- tapOn:
+    id: profile-dietary
+- inputText: vegetarian
+- tapOn:
+    id: profile-excluded
+- inputText: peanuts
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - tapOn:
+          id: Return
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - hideKeyboard
+- scrollUntilVisible:
+    element: 'Save profile'
+    direction: DOWN
+- tapOn: 'Save profile'
+- extendedWaitUntil:
+    visible: 'Profile saved\.'
+    timeout: 30000
+
+# Persisted: leave and reopen, then read the stored values from the form.
+- scrollUntilVisible:
+    element: Go back
+    direction: UP
+- tapOn: Go back
+- tapOn:
+    id: home-profile-link
+- extendedWaitUntil:
+    visible: 'Avery QA'
+    timeout: 30000
+- scrollUntilVisible:
+    element: 'Reset preferences to defaults'
+    direction: DOWN
+- assertVisible: 'America/Chicago'
+- assertVisible: vegetarian
+- assertVisible: peanuts
+
+# Cancel: nothing changes.
+- tapOn: 'Reset preferences to defaults'
+- extendedWaitUntil:
+    visible: 'Reset preferences\?'
+    timeout: 20000
+- tapOn: Cancel
+- assertVisible: 'America/Chicago'
+- assertVisible: vegetarian
+- assertVisible: peanuts
+
+# Accept: defaults return; identity is untouched. Empty fields show their
+# placeholders, which differ from the removed values.
+- tapOn: 'Reset preferences to defaults'
+- extendedWaitUntil:
+    visible: 'Reset preferences\?'
+    timeout: 20000
+- tapOn: Reset
+- extendedWaitUntil:
+    visible: UTC
+    timeout: 30000
+- assertVisible:
+    id: profile-dietary
+- assertVisible:
+    id: profile-excluded
+- assertNotVisible: 'America/Chicago'
+- assertNotVisible: vegetarian
+- assertNotVisible: peanuts
+- scrollUntilVisible:
+    element:
+      id: profile-name
+    direction: UP
+    visibilityPercentage: 100
+- assertVisible: 'Avery QA'
+- assertVisible: 'avery@example\.test'

@@ -1,0 +1,22 @@
+# Dismisses the on-screen keyboard after typing, without fixed sleeps.
+#
+# Env:
+#   ANCHOR  visible static text on the current screen (iOS only; see below).
+#
+# iOS: the app's ScrollViews/FlatLists use keyboardShouldPersistTaps="handled",
+# so tapping text that does not handle taps dismisses the keyboard. Maestro's
+# own `hideKeyboard` is documented as flaky on iOS (it guesses with swipes).
+# Android: tapping static text does not close the keyboard, so use the
+# platform's back event, which is what Maestro's hideKeyboard issues.
+appId: com.beehealthy.app.e2e
+---
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - tapOn: ${ANCHOR}
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - hideKeyboard

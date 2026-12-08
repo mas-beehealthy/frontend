@@ -1,0 +1,9 @@
+# Maestro workspace configuration.
+#
+# Only the top-level flows are tests. `support/` holds reusable subflows
+# (`login.yaml`, `pick-receipt.yaml`, `dismiss-keyboard.yaml`) and the fixture
+# reset script, which are composed with `runFlow`/`runScript` and must never
+# run on their own. (Maestro already ignores sub-folders by default; the
+# explicit pattern keeps that true if the layout changes.)
+flows:
+  - '*.yml'

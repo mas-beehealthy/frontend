@@ -1,0 +1,32 @@
+# Signs the seeded fixture account in through the real form.
+#
+# Called after the app has been launched (signed out) by a top-level flow.
+# Credentials are the synthetic fixture account only (BEEHEALTHY_UI_TESTING_PLAN
+# §1.3); nothing here bypasses Better Auth or injects a session.
+appId: com.beehealthy.app.e2e
+env:
+  EMAIL: avery@example.test
+  PASSWORD: BeeHealthy-E2E-123!
+---
+# First screen after a cold launch: the app bootstraps its session over the
+# network before rendering any route, so allow a long condition wait.
+- extendedWaitUntil:
+    visible:
+      id: sign-in-email
+    timeout: 30000
+- tapOn:
+    id: sign-in-email
+- inputText: ${EMAIL}
+- tapOn:
+    id: sign-in-password
+- inputText:
+    text: ${PASSWORD}
+    label: Enter the synthetic fixture password
+- runFlow: submit-sign-in.yaml
+- runFlow: decline-password-save.yaml
+# Route guards move to (tabs) only once the session is authenticated.
+- extendedWaitUntil:
+    visible:
+      id: home-screen
+    timeout: 30000
+- assertVisible: 'A fresh perspective\.'

@@ -1,0 +1,44 @@
+# Opens the OS photo picker from Scan's "Import photo" fallback and selects the
+# fixture receipt seeded with `addMedia` (assets/synthetic-receipt.jpg).
+#
+# Called while the Scan screen shows its denied-camera card. Platform picker UIs
+# differ, so the selectors are isolated per platform here. No coordinate taps.
+appId: com.beehealthy.app.e2e
+---
+- assertVisible: Import photo
+- tapOn: Import photo
+
+# iOS PHPicker (English): newest photos appear first. Current-year thumbnail
+# labels contain exactly two commas (e.g. "Photo, December 02, 8:59 PM"). This
+# excludes stock photos' older dates and the grid's combined accessibility label.
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - extendedWaitUntil:
+          visible: '^Photo, [^,]+, [^,]+$'
+          timeout: 20000
+      - tapOn:
+          text: '^Photo, [^,]+, [^,]+$'
+          index: 0
+      # Single-selection pickers return immediately; some runtimes show Add.
+      - runFlow:
+          when:
+            visible: Add
+          commands:
+            - tapOn: Add
+
+# Android: expo-image-picker uses the system photo picker when available
+# (thumbnails described as "Photo taken on <date>", newest first) and falls
+# back to a documents/gallery picker that lists the file name otherwise.
+# UNVERIFIED locally: no Android SDK/emulator on this machine yet.
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - extendedWaitUntil:
+          visible: 'Photo taken on.*|synthetic-receipt.*'
+          timeout: 20000
+      - tapOn:
+          text: 'Photo taken on.*|synthetic-receipt.*'
+          index: 0

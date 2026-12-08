@@ -1,0 +1,83 @@
+# Swaps: save / remove / dismiss / restore moves one card between lists.
+#
+# Scenario `workspace`: Avery has one suggested `Potato chips` -> `Plain
+# popcorn` swap, surfaced on Home as the recommendation `Try plain popcorn`.
+# The same card moves between server-side lists; nothing is duplicated.
+appId: com.beehealthy.app.e2e
+tags:
+  - regression
+---
+- stopApp
+- runScript:
+    file: support/reset.js
+    env:
+      SCENARIO: workspace
+- assertTrue:
+    condition: ${output.reset.ok === true}
+    label: Fixture accepted the scenario reset (POST /__e2e/reset)
+- assertTrue:
+    condition: ${output.reset.scenario === output.reset.requested}
+    label: Fixture echoed the requested scenario
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible: Welcome back
+    timeout: 30000
+- runFlow: support/login.yaml
+- extendedWaitUntil:
+    visible: Explore food swap suggestions
+    timeout: 30000
+- tapOn:
+    id: home-recommendation
+- extendedWaitUntil:
+    visible: 'Small swaps\.'
+    timeout: 30000
+- assertVisible: Potato chips
+- assertVisible: Plain popcorn
+- assertVisible: 'Save swap to Plain popcorn'
+
+# Save: the card leaves Suggested (now empty) and appears only in Saved.
+- tapOn: 'Save swap to Plain popcorn'
+- extendedWaitUntil:
+    visible: "You.re all caught up\\."
+    timeout: 30000
+- assertNotVisible: 'Save swap to Plain popcorn'
+- tapOn: 'Saved swaps.*'
+- extendedWaitUntil:
+    visible: 'Remove Plain popcorn from saved'
+    timeout: 30000
+- assertVisible: Plain popcorn
+- assertVisible: '✓ Saved'
+
+# Remove from saved: back to Suggested.
+- tapOn: 'Remove Plain popcorn from saved'
+- extendedWaitUntil:
+    visible: 'Your ideas, saved here\.'
+    timeout: 30000
+- tapOn: 'Suggested swaps.*'
+- extendedWaitUntil:
+    visible: 'Dismiss swap for Potato chips'
+    timeout: 30000
+
+# Dismiss: the card moves to Dismissed.
+- tapOn: 'Dismiss swap for Potato chips'
+- extendedWaitUntil:
+    visible: "You.re all caught up\\."
+    timeout: 30000
+- tapOn: 'Dismissed swaps.*'
+- extendedWaitUntil:
+    visible: 'Restore swap to Plain popcorn'
+    timeout: 30000
+- assertVisible: Plain popcorn
+
+# Restore: back to Suggested with its original save/dismiss actions.
+- tapOn: 'Restore swap to Plain popcorn'
+- extendedWaitUntil:
+    visible: 'Nothing set aside\.'
+    timeout: 30000
+- tapOn: 'Suggested swaps.*'
+- extendedWaitUntil:
+    visible: 'Save swap to Plain popcorn'
+    timeout: 30000
+- assertVisible: Plain popcorn
+- assertVisible: Potato chips

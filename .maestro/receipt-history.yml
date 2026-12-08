@@ -1,0 +1,138 @@
+# Receipt history: filters, draft edits, confirmed detail and deletion.
+#
+# Scenario `workspace`: newest first, Avery has the confirmed `Pantry Market`
+# (2026-01-20, the only pantry contribution) and the ready `Draft Market`
+# (2026-01-19), followed by older confirmed receipts and `Old Market`.
+# Native covers filter/save/delete/pantry invalidation, not cursor mechanics,
+# so the list is never scrolled here.
+appId: com.beehealthy.app.e2e
+tags:
+  - regression
+---
+- stopApp
+- runScript:
+    file: support/reset.js
+    env:
+      SCENARIO: workspace
+- assertTrue:
+    condition: ${output.reset.ok === true}
+    label: Fixture accepted the scenario reset (POST /__e2e/reset)
+- assertTrue:
+    condition: ${output.reset.scenario === output.reset.requested}
+    label: Fixture echoed the requested scenario
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible: Welcome back
+    timeout: 30000
+- runFlow: support/login.yaml
+- extendedWaitUntil:
+    visible: Open latest receipt from Pantry Market
+    timeout: 30000
+- tapOn:
+    id: home-receipt-history-link
+- extendedWaitUntil:
+    visible: 'Confirmed runs, plus anything still in review\.'
+    timeout: 30000
+
+# Filters are server-side: Confirmed excludes the ready draft.
+- tapOn:
+    id: receipts-filter-confirmed
+- extendedWaitUntil:
+    visible: 'Open Pantry Market receipt.*'
+    timeout: 30000
+- assertNotVisible: 'Open Draft Market receipt.*'
+- tapOn:
+    id: receipts-filter-ready
+- extendedWaitUntil:
+    visible: 'Open Draft Market receipt.*'
+    timeout: 30000
+- assertNotVisible: 'Open Pantry Market receipt.*'
+
+# Edit the ready draft's store. PATCH is version-checked: 3 -> 4.
+- tapOn: 'Review Draft Market receipt'
+- extendedWaitUntil:
+    visible: 'Review receipt'
+    timeout: 30000
+- assertVisible: 'Draft saved · version 3'
+# Tapping the field's current value focuses the input with the caret after the
+# short text, so eraseText clears it before typing.
+- tapOn: 'Draft Market'
+- eraseText
+- inputText: Edited Market
+- runFlow:
+    file: support/dismiss-keyboard.yaml
+    env:
+      ANCHOR: Review receipt
+- tapOn: Save draft
+- extendedWaitUntil:
+    visible: Changes saved
+    timeout: 30000
+- tapOn: OK
+- assertVisible: 'Draft saved · version 4'
+
+# Persistence: leave and reopen; the saved name and version survive.
+- tapOn: '‹ Back'
+- extendedWaitUntil:
+    visible: 'Review Edited Market receipt'
+    timeout: 30000
+- tapOn: 'Review Edited Market receipt'
+- extendedWaitUntil:
+    visible: 'Draft saved · version 4'
+    timeout: 30000
+- assertVisible: Edited Market
+- tapOn: '‹ Back'
+- extendedWaitUntil:
+    visible: 'Confirmed runs, plus anything still in review\.'
+    timeout: 30000
+
+# Confirmed detail: cancel deletion keeps the receipt, accepting removes it and
+# only its own pantry contribution.
+- tapOn:
+    id: receipts-filter-confirmed
+- extendedWaitUntil:
+    visible: 'Open Pantry Market receipt.*'
+    timeout: 30000
+- tapOn: 'Open Pantry Market receipt.*'
+- extendedWaitUntil:
+    visible: Receipt details
+    timeout: 30000
+- assertVisible: Pantry Market
+- assertVisible: 'Jan 20 · 1 item'
+- assertVisible: 'Read-only · confirmed receipts can.t be edited.*'
+- scrollUntilVisible:
+    element:
+      id: receipt-delete
+    direction: DOWN
+- tapOn:
+    id: receipt-delete
+- extendedWaitUntil:
+    visible: 'Delete receipt\?'
+    timeout: 20000
+- tapOn: Cancel
+- assertVisible: Receipt details
+- tapOn:
+    id: receipt-delete
+- extendedWaitUntil:
+    visible: 'Delete receipt\?'
+    timeout: 20000
+- tapOn: Delete
+- extendedWaitUntil:
+    visible: 'Confirmed runs, plus anything still in review\.'
+    timeout: 30000
+- assertNotVisible: 'Open Pantry Market receipt.*'
+- assertVisible: 'Open Fixture Market 01 receipt.*'
+- tapOn:
+    id: receipts-filter-all
+- extendedWaitUntil:
+    visible: 'Open Edited Market receipt.*'
+    timeout: 30000
+
+# Pantry invalidation: the deleted receipt's row disappears; nothing else was
+# available in `workspace`, so Pantry is now empty.
+- tapOn: Go back
+- tapOn: 'Pantry(, tab, .*)?'
+- extendedWaitUntil:
+    visible: 'Your pantry is empty\.'
+    timeout: 30000
+- assertNotVisible: Rolled oats
