@@ -2,11 +2,17 @@
   "buildCommand": "npx expo export --platform web",
   "outputDirectory": "dist",
   "framework": null,
+  "cleanUrls": true,
+  "installCommand": "npm ci",
   "rewrites": [
     {
       "source": "/api/:path*",
       "destination": "https://52uk4w2mckccytv67qe4za-qdym0uivmv.lambda-url.us-east-2.on.aws/api/:path*"
+    },
+    {
+      "source": "/:path*",
+      "destination": "/"
     }
-  ],
-  "installCommand": "npm ci"
+  ]
 }
+
