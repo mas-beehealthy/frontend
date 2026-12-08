@@ -16,6 +16,7 @@ import { Lucide } from "@react-native-vector-icons/lucide";
 
 import { colors } from "../constants/app-theme";
 import { useReceipt } from "../context/ReceiptContext";
+import { confirmAction } from "../lib/confirm-action";
 import { receiptDetailHref } from "../lib/api/receipt-history";
 import {
   formatCents,
@@ -177,17 +178,15 @@ export default function ReviewReceiptScreen() {
   }
 
   function removeWithConfirm(key: string) {
-    Alert.alert("Remove this line?", "You can add it again if needed.", [
-      { text: "Cancel", style: "cancel" },
-      {
-        text: "Remove",
-        style: "destructive",
-        onPress: () => {
-          setEditingKey(null);
-          removeItem(key);
-        },
+    confirmAction({
+      title: "Remove this line?",
+      message: "You can add it again if needed.",
+      confirmLabel: "Remove",
+      onConfirm: () => {
+        setEditingKey(null);
+        removeItem(key);
       },
-    ]);
+    });
   }
 
   const errorCard = error ? (

@@ -16,7 +16,6 @@ import { useCallback } from "react";
 import { router, useLocalSearchParams } from "expo-router";
 import {
   ActivityIndicator,
-  Alert,
   Image,
   Pressable,
   RefreshControl,
@@ -38,6 +37,7 @@ import {
 import { colors } from "../../constants/app-theme";
 import { useReceiptDetail } from "../../hooks/useReceiptDetail";
 import { ItemChip } from "../../components/review/ItemChip";
+import { confirmAction } from "../../lib/confirm-action";
 import { receiptItemChip } from "../../lib/receipt-workflow";
 import {
   formatDateOnly,
@@ -74,18 +74,16 @@ export default function ReceiptDetailScreen() {
     const resource = detail.resource;
     if (!resource) return;
 
-    Alert.alert("Delete receipt?", receiptDeleteWarning(resource.status), [
-      { text: "Cancel", style: "cancel" },
-      {
-        text: "Delete",
-        style: "destructive",
-        onPress: () => {
-          void detail.remove().then((deleted) => {
-            if (deleted) backToReceipts();
-          });
-        },
+    confirmAction({
+      title: "Delete receipt?",
+      message: receiptDeleteWarning(resource.status),
+      confirmLabel: "Delete",
+      onConfirm: () => {
+        void detail.remove().then((deleted) => {
+          if (deleted) backToReceipts();
+        });
       },
-    ]);
+    });
   }, [detail]);
 
   const resource = detail.resource;

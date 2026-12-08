@@ -14,6 +14,7 @@ import {
 } from "../../components/receipt/ReceiptUI";
 import { PendingConfirmRecovery } from "../../components/receipt/PendingConfirmRecovery";
 import { CameraCapture } from "../../components/scan/CameraCapture";
+import { confirmAction } from "../../lib/confirm-action";
 import type { PickedReceiptAsset } from "../../lib/receipt-image";
 import { itemNeedsCheck, scanViewState } from "../../lib/receipt-workflow";
 import type { ReceiptPhase } from "../../types/receipt";
@@ -122,14 +123,12 @@ export default function ScanScreen() {
   function retake() {
     const clear = () => void resetReceipt();
     if (view === "ready") {
-      Alert.alert(
-        "Retake photo?",
-        "This clears the parsed items from this screen. The receipt stays in your history as an unconfirmed draft.",
-        [
-          { text: "Cancel", style: "cancel" },
-          { text: "Retake", style: "destructive", onPress: clear },
-        ],
-      );
+      confirmAction({
+        title: "Retake photo?",
+        message: "This clears the parsed items from this screen. The receipt stays in your history as an unconfirmed draft.",
+        confirmLabel: "Retake",
+        onConfirm: clear,
+      });
       return;
     }
     clear();

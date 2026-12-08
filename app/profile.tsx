@@ -27,6 +27,7 @@ import {
   type UserProfile,
   type UserSubscription,
 } from "../lib/api/pantry";
+import { confirmAction } from "../lib/confirm-action";
 import { colors, radii } from "../constants/app-theme";
 
 function splitList(value: string): string[] {
@@ -116,42 +117,36 @@ export default function ProfileScreen() {
   };
 
   const resetPreferences = () => {
-    Alert.alert(
-      "Reset preferences?",
-      "This clears your timezone, dietary preferences, and excluded ingredients back to defaults. Your name and email stay the same.",
-      [
-        { text: "Cancel", style: "cancel" },
-        {
-          text: "Reset",
-          style: "destructive",
-          onPress: () => {
-            setSaving(true);
-            setSaveError(null);
-            setSaved(false);
-            const controller = new AbortController();
-            resetUserProfile(controller.signal)
-              .then(() => getCurrentUser(controller.signal))
-              .then((current) => {
-                if (controller.signal.aborted) return;
-                setUser(current);
-                applyProfile(current.profile);
-                setSubscription(current.subscription);
-                invalidateFor("profile-mutation");
-              })
-              .catch((err: unknown) => {
-                if (controller.signal.aborted) return;
-                if (err instanceof Error && err.name === "AbortError") return;
-                setSaveError(
-                  err instanceof ApiError ? err.message : "Couldn't reset preferences. Try again.",
-                );
-              })
-              .finally(() => {
-                if (!controller.signal.aborted) setSaving(false);
-              });
-          },
-        },
-      ],
-    );
+    confirmAction({
+      title: "Reset preferences?",
+      message: "This clears your timezone, dietary preferences, and excluded ingredients back to defaults. Your name and email stay the same.",
+      confirmLabel: "Reset",
+      onConfirm: () => {
+        setSaving(true);
+        setSaveError(null);
+        setSaved(false);
+        const controller = new AbortController();
+        resetUserProfile(controller.signal)
+          .then(() => getCurrentUser(controller.signal))
+          .then((current) => {
+            if (controller.signal.aborted) return;
+            setUser(current);
+            applyProfile(current.profile);
+            setSubscription(current.subscription);
+            invalidateFor("profile-mutation");
+          })
+          .catch((err: unknown) => {
+            if (controller.signal.aborted) return;
+            if (err instanceof Error && err.name === "AbortError") return;
+            setSaveError(
+              err instanceof ApiError ? err.message : "Couldn't reset preferences. Try again.",
+            );
+          })
+          .finally(() => {
+            if (!controller.signal.aborted) setSaving(false);
+          });
+      },
+    });
   };
 
   const toggleSubscription = async (active: boolean) => {
