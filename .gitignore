@@ -41,5 +41,13 @@ app-example
 # generated native folders
 /ios
 /android
+.eas
 .env
 .vercel
+
+# Local UI test builds and reports
+/artifacts/ui/
+
+# ide files
+.idea/
+.vscode/
