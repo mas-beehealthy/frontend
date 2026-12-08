@@ -1,4 +1,6 @@
-This is an Expo/React Native mobile application. Prioritize mobile-first patterns, performance, and cross-platform compatibility.
+# BeeHealthy frontend — agent guide
+
+This is an Expo/React Native app for iOS, Android, and static web. Prioritize mobile-first patterns and cross-platform compatibility. Use the repository's npm lockfile. See [the frontend map](../docs/frontend.md) and update shared docs when routes, contracts, or workflows change.
 
 ## Expo has changed — do not trust your training data
 
@@ -10,22 +12,22 @@ Expo ships breaking changes every SDK release. APIs you remember are likely rena
 
 ## Commands
 
-Use `bunx` instead of `npx` if the project uses bun (`bun.lock` present).
-
 ```bash
-npx expo install <package>  # ALWAYS use instead of npm/yarn/pnpm/bun add — resolves SDK-compatible versions
-npx expo start              # start the dev server
-npx expo lint               # lint
-npx tsc --noEmit            # typecheck
+npm ci                      # install locked dependencies
+npx expo install <package>  # use for SDK-compatible app dependencies
+npm start                   # start the dev server
+npm run lint
+npm run typecheck
+npm test                    # offline API and helper tests
 npx expo-doctor             # diagnose dependency and config issues
 npx expo install --fix      # fix incompatible package versions
 ```
 
-Run lint and typecheck before declaring any task done.
+Run lint and typecheck before declaring any task done; run relevant tests and report any failures separately. See [development](../docs/development.md#tests-and-validation-boundaries) for the known API-origin test mismatch.
 
 ## Navigation & Routing
 
-- Use **Expo Router** for all navigation. Routes live in `app/`; `_layout.tsx` files define navigators. Keep non-route code (components, hooks, utils) outside `app/`.
+- Use **Expo Router** for all navigation. Routes live in `app/`; `_layout.tsx` files define navigators. Keep non-route code (components, hooks, utils) outside `app/`. The authenticated tabs are Home, Scan, Food swaps, and Pantry.
 - Import `Link`, `router`, and `useLocalSearchParams` from `expo-router`.
 - Docs: https://docs.expo.dev/router/introduction.md
 

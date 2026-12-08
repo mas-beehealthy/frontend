@@ -45,12 +45,14 @@ Never put database credentials, AWS credentials, USDA keys, or auth secrets in
 - Receipt history and detail load persisted server records and allow returning
   to unfinished receipt processing/review. Unsaved field edits and an unuploaded
   selected photo are transient UI state, not a durable offline queue.
-- Home, pantry, profile preferences, food matching, saved/dismissed swaps, and
-  recommendations use backend data. Mutations invalidate affected views; refresh
+- Home, the Pantry tab, profile preferences, food matching, saved/dismissed
+  swaps, and recommendations use backend data. Mutations invalidate affected views; refresh
   reloads server state. There is no mock fallback when requests fail.
 - Basket counts represent currently available pantry items, not food eaten or
   cumulative purchase quantities. Catalog-dependent results may legitimately be
   empty.
+- Profile provides sign-out and a server-backed free/paid development toggle.
+  The toggle does not integrate billing or enforce feature access.
 
 Signed storage requests do not carry application cookies or idempotency headers.
 Confirmation and upload allocation use stable idempotency keys; retrying a
@@ -72,6 +74,9 @@ Use `npx expo install <package>` for SDK-compatible dependency changes. Routes
 live in `app/`. Use `npm run ios` or `npm run android` to compile a local native
 build, and `npx expo export --platform web` for the standalone web export.
 
+Two known `npm test` failures in `test/config.test.ts` reflect the disabled
+protocol guard described above; see [development checks](../docs/development.md#tests-and-validation-boundaries).
+
 Playwright and Maestro exercise the app against a local synthetic fixture,
 not the deployed API. See [Local UI testing](../docs/ui-testing.md) for
 `npm run test:ui:web`, native builds and the release gate. See
@@ -88,9 +93,10 @@ The backend must be deployed with migrations applied and runtime secrets
 available. Browser origins need credentialed API CORS and Better Auth trusted
 origins; native auth needs the `beehealthy://` scheme. S3 must permit the signed
 upload's required headers for browser clients. Cross-site browser cookie
-restrictions may require same-site domain configuration. Catalog matching/swaps
-require a loaded OpenNutrition reference index; the server-side USDA key is
-optional legacy/fallback configuration while that index is empty. OpenNutrition
+restrictions may require same-site domain configuration. The food picker
+searches promoted catalog foods and the loaded OpenNutrition index. Automated
+matching and swap generation can use the server-side USDA fallback while that
+index is empty; the read-only picker never invokes that fallback. OpenNutrition
 attribution is not yet displayed in the UI and is required wherever its data
 appears before public release.
 
