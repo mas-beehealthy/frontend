@@ -24,7 +24,7 @@
     },
     "web": {
       "output": "static",
-      "favicon": "./public/icons/icon-192.png"
+      "favicon": "./assets/images/favicon-web.png"
     },
     "plugins": [
       "expo-router",
