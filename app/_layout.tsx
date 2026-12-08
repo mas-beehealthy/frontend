@@ -1,6 +1,6 @@
 import { useEffect } from "react";
-import { ActivityIndicator, StyleSheet, View } from "react-native";
-import { SplashScreen, Stack, useRouter, useSegments } from "expo-router";
+import { ActivityIndicator, Platform, StyleSheet, View } from "react-native";
+import { SplashScreen, Stack, usePathname, useRouter, useSegments } from "expo-router";
 import { StatusBar } from "expo-status-bar";
 
 import { AuthProvider, useAuth } from "../context/AuthContext";
@@ -9,6 +9,7 @@ import { ReceiptProvider } from "../context/ReceiptContext";
 import { colors } from "../constants/app-theme";
 import { getAuthCookie } from "../lib/auth-client";
 import { configureTransport } from "../lib/api/client";
+import { getPageTitle } from "../lib/web-metadata";
 
 // Wire before rendering consumers: native fetch does not share Better Auth's
 // SecureStore cookie jar. Read it afresh for every request (login/refresh/logout).
@@ -93,12 +94,23 @@ function RootNavigator() {
   );
 }
 
+function WebPageTitle() {
+  const pathname = usePathname();
+
+  useEffect(() => {
+    document.title = getPageTitle(pathname);
+  }, [pathname]);
+
+  return null;
+}
+
 export default function RootLayout() {
   return (
     <AuthProvider>
       <AppDataProvider>
         <ReceiptProvider>
           <StatusBar style="dark" />
+          {Platform.OS === "web" && <WebPageTitle />}
           <AuthDataBridge>
             <AuthGate>
               <RootNavigator />
