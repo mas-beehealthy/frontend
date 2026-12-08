@@ -75,6 +75,7 @@ export default function SignInScreen() {
                 Email
               </Text>
               <TextInput
+                testID="sign-in-email"
                 style={styles.input}
                 value={email}
                 onChangeText={setEmail}
@@ -96,6 +97,7 @@ export default function SignInScreen() {
                 Password
               </Text>
               <TextInput
+                testID="sign-in-password"
                 style={styles.input}
                 value={password}
                 onChangeText={setPassword}

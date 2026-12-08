@@ -92,6 +92,7 @@ export default function SignUpScreen() {
                 Name
               </Text>
               <TextInput
+                testID="sign-up-name"
                 style={styles.input}
                 value={name}
                 onChangeText={setName}
@@ -112,6 +113,7 @@ export default function SignUpScreen() {
                 Email
               </Text>
               <TextInput
+                testID="sign-up-email"
                 style={styles.input}
                 value={email}
                 onChangeText={setEmail}
@@ -133,6 +135,7 @@ export default function SignUpScreen() {
                 Password
               </Text>
               <TextInput
+                testID="sign-up-password"
                 style={styles.input}
                 value={password}
                 onChangeText={setPassword}
