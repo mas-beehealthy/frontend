@@ -13,7 +13,10 @@
     "test": "node --import ./test/support/register.mjs --test test/*.test.ts",
     "test:ui:web": "playwright test",
     "test:ui:web:record": "playwright codegen --target playwright-test --viewport-size=390,844 http://127.0.0.1:4173",
-    "test:ui:web:serve": "node e2e/web/serve.mjs"
+    "test:ui:web:serve": "node e2e/web/serve.mjs",
+    "build:ui:native": "node e2e/support/local.mjs build",
+    "test:ui:native": "node e2e/support/local.mjs native",
+    "test:ui:release": "node e2e/support/local.mjs release"
   },
   "dependencies": {
     "@better-auth/expo": "1.7.10",
