@@ -15,7 +15,6 @@ import {
   Platform,
   Pressable,
   StyleSheet,
-  Text,
   View,
 } from "react-native";
 import { CameraView, useCameraPermissions } from "expo-camera";
@@ -24,6 +23,7 @@ import { Lucide } from "@react-native-vector-icons/lucide";
 
 import { colors } from "../../constants/app-theme";
 import type { PickedReceiptAsset } from "../../lib/receipt-image";
+import { AppText } from "../AppText";
 import { ReceiptButton, ReceiptCard, ui } from "../receipt/ReceiptUI";
 
 /** JPEG quality for captures: sharp enough for OCR, well under the 10 MB cap. */
@@ -52,10 +52,10 @@ export function CameraCapture({ disabled, onCapture, onImport }: CameraCapturePr
   if (!permission.granted) {
     return (
       <ReceiptCard>
-        <Text style={ui.title}>Camera access</Text>
-        <Text style={ui.text}>
+        <AppText style={ui.title}>Camera access</AppText>
+        <AppText style={ui.text}>
           Allow camera access to photograph receipts here, or import a photo you already took.
-        </Text>
+        </AppText>
         <View style={styles.permissionActions}>
           {permission.canAskAgain ? (
             <ReceiptButton title="Allow camera" onPress={() => void requestPermission()} />
@@ -132,13 +132,13 @@ function LiveCamera({ disabled, onCapture, onImport }: CameraCaptureProps) {
           <Lucide name={torch ? "flashlight" : "flashlight-off"} size={20} color={torch ? colors.text : colors.surface} />
         </Pressable>
         <View pointerEvents="none" style={styles.hint}>
-          <Text style={styles.hintText}>
+          <AppText style={styles.hintText}>
             {ready ? "Fit the whole receipt inside the frame" : "Starting camera…"}
-          </Text>
+          </AppText>
         </View>
       </View>
 
-      {problem ? <Text style={ui.muted}>{problem}</Text> : null}
+      {problem ? <AppText style={ui.muted}>{problem}</AppText> : null}
 
       <View style={styles.controls}>
         <Pressable
@@ -149,7 +149,7 @@ function LiveCamera({ disabled, onCapture, onImport }: CameraCaptureProps) {
           style={({ pressed }) => [styles.sideControl, (pressed || disabled) && styles.dimmed]}
         >
           <Lucide name="image-plus" size={25} color={colors.primary} />
-          <Text style={styles.controlLabel}>Import</Text>
+          <AppText style={styles.controlLabel}>Import</AppText>
         </Pressable>
 
         <Pressable
@@ -176,7 +176,7 @@ function ImportOnly({ disabled, onImport }: { disabled: boolean; onImport: () =>
     <ReceiptCard>
       <View style={styles.importOnly}>
         <Lucide name="receipt-text" size={44} color={colors.muted} />
-        <Text style={ui.text}>Choose a clear photo of your receipt.</Text>
+        <AppText style={ui.text}>Choose a clear photo of your receipt.</AppText>
         <ReceiptButton title="Import photo" disabled={disabled} onPress={onImport} />
       </View>
     </ReceiptCard>

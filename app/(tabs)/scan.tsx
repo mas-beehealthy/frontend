@@ -1,9 +1,10 @@
 import { useCallback, useState } from "react";
 import { router, useFocusEffect } from "expo-router";
 import * as ImagePicker from "expo-image-picker";
-import { ActivityIndicator, Alert, Image, StyleSheet, Text, View } from "react-native";
+import { ActivityIndicator, Alert, Image, StyleSheet, View } from "react-native";
 import { Lucide } from "@react-native-vector-icons/lucide";
 
+import { AppText } from "../../components/AppText";
 import { colors } from "../../constants/app-theme";
 import { useReceipt } from "../../context/ReceiptContext";
 import {
@@ -137,8 +138,8 @@ export default function ScanScreen() {
   return (
     <ReceiptPage>
       <View>
-        <Text style={ui.heading}>Scan your receipt</Text>
-        <Text style={ui.subtitle}>Your grocery run, without all the typing.</Text>
+        <AppText style={ui.heading}>Scan your receipt</AppText>
+        <AppText style={ui.subtitle}>Your grocery run, without all the typing.</AppText>
       </View>
 
       <PendingConfirmRecovery />
@@ -158,14 +159,14 @@ export default function ScanScreen() {
           {OTHER_WORK_COPY[phase] ? (
             <View style={styles.stepRow}>
               <ActivityIndicator color={colors.primary} />
-              <Text style={ui.title}>{OTHER_WORK_COPY[phase]}</Text>
+              <AppText style={ui.title}>{OTHER_WORK_COPY[phase]}</AppText>
             </View>
           ) : (
             <ProgressSteps phase={phase} />
           )}
-          <Text style={ui.muted}>
+          <AppText style={ui.muted}>
             You can leave this screen — the receipt keeps processing in your account.
-          </Text>
+          </AppText>
         </ReceiptCard>
       ) : null}
 
@@ -173,16 +174,16 @@ export default function ScanScreen() {
         <ReceiptCard>
           <View style={styles.stepRow}>
             <Lucide name="circle-check" size={22} color={colors.primary} />
-            <Text style={[ui.title, styles.flex]}>
+            <AppText style={[ui.title, styles.flex]}>
               Read {form.items.length} {form.items.length === 1 ? "item" : "items"}
               {needsCheck > 0
                 ? `, ${needsCheck} ${needsCheck === 1 ? "needs" : "need"} a check`
                 : ""}
-            </Text>
+            </AppText>
           </View>
-          <Text style={ui.muted}>
+          <AppText style={ui.muted}>
             Review the store, total and food matches before saving to your pantry.
-          </Text>
+          </AppText>
           <View style={styles.actions}>
             <ReceiptButton title="Review receipt" onPress={openReview} />
             <ReceiptButton title="Retake" secondary onPress={retake} />
@@ -194,13 +195,13 @@ export default function ScanScreen() {
         <ReceiptCard>
           <View style={styles.stepRow}>
             <Lucide name="circle-alert" size={22} color={colors.text} />
-            <Text style={ui.title}>Something needs attention</Text>
+            <AppText style={ui.title}>Something needs attention</AppText>
           </View>
-          {error ? <Text style={ui.text}>{error.message}</Text> : null}
+          {error ? <AppText style={ui.text}>{error.message}</AppText> : null}
           {error?.issues?.length ? (
-            <Text style={ui.muted}>{error.issues.map((issue) => issue.message).join(" ")}</Text>
+            <AppText style={ui.muted}>{error.issues.map((issue) => issue.message).join(" ")}</AppText>
           ) : null}
-          {error?.code ? <Text style={ui.muted}>Reference: {error.code}</Text> : null}
+          {error?.code ? <AppText style={ui.muted}>Reference: {error.code}</AppText> : null}
           <View style={styles.actions}>
             {canRetryUpload ? (
               <ReceiptButton title="Retry upload" onPress={() => void retryUpload()} />
@@ -252,10 +253,10 @@ function ProgressSteps({ phase }: { phase: ReceiptPhase }) {
                 color={done ? colors.primary : colors.muted}
               />
             )}
-            <Text style={[ui.text, !done && !active && styles.pending]}>
+            <AppText style={[ui.text, !done && !active && styles.pending]}>
               {step.label}
               {active && phase === "monitoring" ? " — still working…" : ""}
-            </Text>
+            </AppText>
           </View>
         );
       })}

@@ -15,18 +15,18 @@ import {
   Platform,
   Pressable,
   StyleSheet,
-  Text,
   TextInput,
   View,
 } from "react-native";
 import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
 import { Lucide } from "@react-native-vector-icons/lucide";
 
-import { colors } from "../../constants/app-theme";
+import { colors, fonts } from "../../constants/app-theme";
 import { useFoodSearch } from "../../hooks/useFoodSearch";
 import { resolveFood } from "../../lib/api/discovery";
 import { foodOptionKey } from "../../lib/food-search";
 import type { FoodOption, FoodSummary } from "../../types/api";
+import { AppText } from "../AppText";
 import { ui } from "../receipt/ReceiptUI";
 
 type FoodPickerProps = {
@@ -107,10 +107,10 @@ function PickerContent({
       <SafeAreaView style={styles.page} edges={["top", "bottom", "left", "right"]}>
         <View style={styles.header}>
           <View style={styles.headerText}>
-            <Text style={ui.title}>Choose a food</Text>
-            <Text style={ui.muted} numberOfLines={1}>
+            <AppText style={ui.title}>Choose a food</AppText>
+            <AppText style={ui.muted} numberOfLines={1}>
               Receipt line: {itemName || "New item"}
-            </Text>
+            </AppText>
           </View>
           <Pressable accessibilityRole="button" accessibilityLabel="Close" onPress={onClose} hitSlop={10}>
             <Lucide name="x" size={24} color={colors.text} />
@@ -140,14 +140,14 @@ function PickerContent({
           ) : null}
         </View>
 
-        {resolveError ? <Text style={[ui.muted, styles.notice]}>{resolveError}</Text> : null}
+        {resolveError ? <AppText style={[ui.muted, styles.notice]}>{resolveError}</AppText> : null}
 
         <FlatList
           data={options}
           keyExtractor={foodOptionKey}
           keyboardShouldPersistTaps="handled"
           contentContainerStyle={styles.list}
-          ListHeaderComponent={listHeader ? <Text style={styles.section}>{listHeader}</Text> : undefined}
+          ListHeaderComponent={listHeader ? <AppText style={styles.section}>{listHeader}</AppText> : undefined}
           ListEmptyComponent={
             <EmptyState
               status={search.status}
@@ -169,8 +169,8 @@ function PickerContent({
                 style={({ pressed }) => [styles.row, pressed && styles.pressed]}
               >
                 <View style={styles.rowText}>
-                  <Text style={ui.text}>{item.name}</Text>
-                  {item.category ? <Text style={ui.muted}>{capitalize(item.category)}</Text> : null}
+                  <AppText style={ui.text}>{item.name}</AppText>
+                  {item.category ? <AppText style={ui.muted}>{capitalize(item.category)}</AppText> : null}
                 </View>
                 {resolving === key ? (
                   <ActivityIndicator color={colors.primary} />
@@ -209,9 +209,9 @@ function EmptyState({
   if (status === "error") {
     return (
       <View style={styles.empty}>
-        <Text style={ui.text}>{error}</Text>
+        <AppText style={ui.text}>{error}</AppText>
         <Pressable accessibilityRole="button" onPress={onRetry}>
-          <Text style={ui.link}>Try again</Text>
+          <AppText style={ui.link}>Try again</AppText>
         </Pressable>
       </View>
     );
@@ -219,14 +219,14 @@ function EmptyState({
   if (status === "done") {
     return (
       <View style={styles.empty}>
-        <Text style={ui.text}>No foods match “{term}”.</Text>
-        <Text style={ui.muted}>Try a simpler name, like “yogurt” instead of a brand.</Text>
+        <AppText style={ui.text}>No foods match “{term}”.</AppText>
+        <AppText style={ui.muted}>Try a simpler name, like “yogurt” instead of a brand.</AppText>
       </View>
     );
   }
   return (
     <View style={styles.empty}>
-      <Text style={ui.muted}>Type at least two letters to search.</Text>
+      <AppText style={ui.muted}>Type at least two letters to search.</AppText>
     </View>
   );
 }
@@ -268,6 +268,7 @@ const styles = StyleSheet.create({
     flex: 1,
     paddingVertical: 10,
     fontSize: 15,
+    fontFamily: fonts.sans,
     color: colors.text,
   },
   notice: {

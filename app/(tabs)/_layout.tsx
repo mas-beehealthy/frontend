@@ -1,6 +1,7 @@
 import { Tabs } from "expo-router";
-import { Text, StyleSheet } from "react-native";
-import { colors } from "../../constants/app-theme";
+import { StyleSheet } from "react-native";
+import { AppText } from "../../components/AppText";
+import { colors, fonts } from "../../constants/app-theme";
 import { Lucide } from "@react-native-vector-icons/lucide";
 import { ComponentProps } from "react";
 
@@ -12,9 +13,9 @@ type TabSymbolProps = {
 
 function TabSymbol({ symbol, color }: TabSymbolProps) {
   return (
-    <Text style={[styles.symbol, { color }]}>
+    <AppText style={[styles.symbol, { color }]}>
       <Lucide name={symbol} size={16} color={color} />
-    </Text>
+    </AppText>
   );
 }
 
@@ -35,6 +36,7 @@ export default function TabsLayout() {
         tabBarLabelStyle: {
           fontSize: 11,
           fontWeight: "600",
+          fontFamily: fonts.sans,
         },
         tabBarItemStyle: {
           paddingVertical: 4,

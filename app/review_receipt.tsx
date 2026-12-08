@@ -8,12 +8,12 @@ import {
   Pressable,
   ScrollView,
   StyleSheet,
-  Text,
   View,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Lucide } from "@react-native-vector-icons/lucide";
 
+import { AppText } from "../components/AppText";
 import { colors } from "../constants/app-theme";
 import { useReceipt } from "../context/ReceiptContext";
 import { confirmAction } from "../lib/confirm-action";
@@ -191,12 +191,12 @@ export default function ReviewReceiptScreen() {
 
   const errorCard = error ? (
     <ReceiptCard>
-      <Text style={ui.title}>Something needs attention</Text>
-      <Text style={ui.text}>{error.message}</Text>
+      <AppText style={ui.title}>Something needs attention</AppText>
+      <AppText style={ui.text}>{error.message}</AppText>
       {error.issues?.length ? (
-        <Text style={ui.muted}>{error.issues.map((issue) => issue.message).join(" ")}</Text>
+        <AppText style={ui.muted}>{error.issues.map((issue) => issue.message).join(" ")}</AppText>
       ) : null}
-      {error.code ? <Text style={ui.muted}>Reference: {error.code}</Text> : null}
+      {error.code ? <AppText style={ui.muted}>Reference: {error.code}</AppText> : null}
       <View style={styles.actionRow}>
         {error.conflict ? (
           <ReceiptButton title="Use server values" secondary onPress={applyServerValues} />
@@ -216,7 +216,7 @@ export default function ReviewReceiptScreen() {
 
   const backLink = (
     <Pressable accessibilityRole="button" onPress={goBack} style={styles.back}>
-      <Text style={ui.link}>‹ Back</Text>
+      <AppText style={ui.link}>‹ Back</AppText>
     </Pressable>
   );
 
@@ -226,12 +226,12 @@ export default function ReviewReceiptScreen() {
       <ReceiptPage>
         {backLink}
         <PendingConfirmRecovery />
-        <Text style={ui.heading}>{loading ? "Loading receipt…" : "No receipt to review"}</Text>
-        <Text style={ui.subtitle}>
+        <AppText style={ui.heading}>{loading ? "Loading receipt…" : "No receipt to review"}</AppText>
+        <AppText style={ui.subtitle}>
           {loading
             ? "Fetching your saved receipt."
             : "Scan a receipt first. Saved receipts stay available in history."}
-        </Text>
+        </AppText>
         {errorCard}
         {!loading ? (
           <ReceiptButton title="Go to Scan" onPress={() => router.replace("/scan")} />
@@ -246,29 +246,29 @@ export default function ReviewReceiptScreen() {
         {backLink}
         <View style={styles.successHeader}>
           <Lucide name="circle-check" size={40} color={colors.primary} />
-          <Text style={ui.heading}>Receipt saved</Text>
-          <Text style={ui.subtitle}>Your pantry was updated from these items.</Text>
+          <AppText style={ui.heading}>Receipt saved</AppText>
+          <AppText style={ui.subtitle}>Your pantry was updated from these items.</AppText>
         </View>
         <ReceiptCard>
           <View style={ui.row}>
-            <Text style={ui.title}>{confirmedReceipt.draft.store}</Text>
-            <Text style={ui.muted}>{confirmedReceipt.draft.date}</Text>
+            <AppText style={ui.title}>{confirmedReceipt.draft.store}</AppText>
+            <AppText style={ui.muted}>{confirmedReceipt.draft.date}</AppText>
           </View>
           <View style={ui.row}>
-            <Text style={ui.text}>
+            <AppText style={ui.text}>
               {confirmedReceipt.draft.items.length}{" "}
               {confirmedReceipt.draft.items.length === 1 ? "item" : "items"}
-            </Text>
-            <Text style={ui.title}>${confirmedReceipt.draft.total}</Text>
+            </AppText>
+            <AppText style={ui.title}>${confirmedReceipt.draft.total}</AppText>
           </View>
           {confirmedReceipt.warnings.map((warning) => (
-            <Text key={warning} style={ui.muted}>
+            <AppText key={warning} style={ui.muted}>
               {warningCopy(warning)}
-            </Text>
+            </AppText>
           ))}
-          <Text style={ui.muted}>
+          <AppText style={ui.muted}>
             Healthier swap ideas for these groceries appear in Swaps after a few minutes.
-          </Text>
+          </AppText>
         </ReceiptCard>
         <View style={styles.actionRow}>
           <ReceiptButton
@@ -327,20 +327,20 @@ export default function ReviewReceiptScreen() {
           {backLink}
 
           <View>
-            <Text style={ui.heading}>Review receipt</Text>
-            <Text style={ui.subtitle}>{saveNote}</Text>
+            <AppText style={ui.heading}>Review receipt</AppText>
+            <AppText style={ui.subtitle}>{saveNote}</AppText>
           </View>
 
           {errorCard}
           <PendingConfirmRecovery />
           {confirmFrozen ? (
             <ReceiptCard>
-              <Text style={ui.title}>Confirmation not confirmed yet</Text>
-              <Text style={ui.muted}>
+              <AppText style={ui.title}>Confirmation not confirmed yet</AppText>
+              <AppText style={ui.muted}>
                 The last attempt could not reach the server, so it may already have gone through.
                 Keep the details unchanged and retry — this reuses the same request instead of
                 creating a duplicate.
-              </Text>
+              </AppText>
             </ReceiptCard>
           ) : null}
 
@@ -371,11 +371,11 @@ export default function ReviewReceiptScreen() {
             </View>
             {previewUri ? (
               <Pressable accessibilityRole="button" onPress={() => setShowPhoto((shown) => !shown)}>
-                <Text style={ui.link}>{showPhoto ? "Hide receipt photo" : "Show receipt photo"}</Text>
+                <AppText style={ui.link}>{showPhoto ? "Hide receipt photo" : "Show receipt photo"}</AppText>
               </Pressable>
             ) : signedImageFailed ? (
               <Pressable accessibilityRole="button" onPress={() => void refreshImageUrl()}>
-                <Text style={ui.link}>Reload receipt photo</Text>
+                <AppText style={ui.link}>Reload receipt photo</AppText>
               </Pressable>
             ) : null}
             {previewUri && showPhoto ? (
@@ -392,9 +392,9 @@ export default function ReviewReceiptScreen() {
             toCheck.length > 0 ? (
               <View style={styles.summary}>
                 <Lucide name="circle-help" size={20} color="#7A5A24" />
-                <Text style={[ui.text, styles.flex]}>
+                <AppText style={[ui.text, styles.flex]}>
                   {toCheck.length} {toCheck.length === 1 ? "item needs" : "items need"} a check
-                </Text>
+                </AppText>
                 <ReceiptButton
                   title="Review next"
                   onPress={() => setEditingKey(nextItemNeedingCheck(form.items, null)?.key ?? null)}
@@ -403,15 +403,15 @@ export default function ReviewReceiptScreen() {
             ) : (
               <View style={[styles.summary, styles.summaryDone]}>
                 <Lucide name="circle-check" size={20} color={colors.primary} />
-                <Text style={[ui.text, styles.flex]}>All items look good</Text>
+                <AppText style={[ui.text, styles.flex]}>All items look good</AppText>
               </View>
             )
           ) : null}
 
           <ReceiptCard>
             <View style={ui.row}>
-              <Text style={ui.title}>Items ({form.items.length})</Text>
-              {canEdit ? <Text style={ui.muted}>Tap an item to edit</Text> : null}
+              <AppText style={ui.title}>Items ({form.items.length})</AppText>
+              {canEdit ? <AppText style={ui.muted}>Tap an item to edit</AppText> : null}
             </View>
             <View>
               {form.items.map((item) => (
@@ -424,7 +424,7 @@ export default function ReviewReceiptScreen() {
                 disabled={form.items.length >= 200}
                 onPress={addItem}
               >
-                <Text style={ui.link}>+ Add missing item</Text>
+                <AppText style={ui.link}>+ Add missing item</AppText>
               </Pressable>
             ) : null}
           </ReceiptCard>
@@ -432,31 +432,31 @@ export default function ReviewReceiptScreen() {
           {resource?.warnings.length ? (
             <ReceiptCard>
               {resource.warnings.map((warning) => (
-                <Text key={warning} style={ui.muted}>
+                <AppText key={warning} style={ui.muted}>
                   {warningCopy(warning)}
-                </Text>
+                </AppText>
               ))}
             </ReceiptCard>
           ) : null}
 
           {issues.length > 0 ? (
             <ReceiptCard>
-              <Text style={ui.title}>Check these fields</Text>
+              <AppText style={ui.title}>Check these fields</AppText>
               {issues.map((issue) => (
-                <Text key={`${issue.path}:${issue.message}`} style={ui.muted}>
+                <AppText key={`${issue.path}:${issue.message}`} style={ui.muted}>
                   {issue.message}
-                </Text>
+                </AppText>
               ))}
             </ReceiptCard>
           ) : null}
 
           {blockedByReceiptState ? (
             <ReceiptCard>
-              <Text style={ui.title}>Receipt status needs a refresh</Text>
-              <Text style={ui.muted}>
+              <AppText style={ui.title}>Receipt status needs a refresh</AppText>
+              <AppText style={ui.muted}>
                 The form passes validation, but this screen cannot verify the saved receipt version.
                 Check its status and try again. If it stays blocked, reopen it from receipt history.
-              </Text>
+              </AppText>
               <ReceiptButton
                 title="Check receipt status"
                 secondary
@@ -470,10 +470,10 @@ export default function ReviewReceiptScreen() {
           {validation?.mismatch ? (
             <View style={styles.mismatch}>
               <Lucide name="triangle-alert" size={14} color="#7A5A24" />
-              <Text style={[ui.muted, styles.flex]}>
+              <AppText style={[ui.muted, styles.flex]}>
                 Items add up to ${itemsTotal ?? "—"}, receipt total is ${form.total || "—"}. Taxes,
                 fees or discounts can explain the difference.
-              </Text>
+              </AppText>
             </View>
           ) : null}
           <View style={styles.barActions}>

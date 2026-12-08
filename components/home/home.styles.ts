@@ -17,19 +17,6 @@ export const styles = StyleSheet.create({
     alignItems: "center",
     marginBottom: 12,
   },
-  brand: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: 7,
-  },
-  brandIcon: {
-    fontSize: 25,
-    color: colors.primary,
-  },
-  brandName: {
-    fontSize: 17,
-    color: colors.primary,
-  },
   date: {
     fontSize: 10,
     color: colors.muted,
@@ -257,10 +244,6 @@ export const styles = StyleSheet.create({
   recommendationTop: {
     flexDirection: "row",
     gap: 12,
-  },
-  leafIcon: {
-    fontSize: 24,
-    color: colors.primary,
   },
   recommendationCopy: {
     flex: 1,

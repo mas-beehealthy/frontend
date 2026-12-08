@@ -9,9 +9,10 @@
 
 import { useCallback, useState } from "react";
 import { router } from "expo-router";
-import { FlatList, Pressable, RefreshControl, Text, View } from "react-native";
+import { FlatList, Pressable, RefreshControl, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
+import { AppText } from "../../components/AppText";
 import {
   ActionButton,
   FilterChips,
@@ -63,14 +64,14 @@ function ReceiptRow({
         style={({ pressed }) => [s.rowMain, pressed && s.rowPressed]}
       >
         <View style={s.rowTop}>
-          <Text style={s.storeName} numberOfLines={1}>
+          <AppText style={s.storeName} numberOfLines={1}>
             {receipt.store}
-          </Text>
-          <Text style={s.total}>{total}</Text>
+          </AppText>
+          <AppText style={s.total}>{total}</AppText>
         </View>
-        <Text style={s.meta}>
+        <AppText style={s.meta}>
           {date} · {count}
-        </Text>
+        </AppText>
         <ReceiptStatusBadge status={receipt.status} />
       </Pressable>
 
@@ -83,7 +84,7 @@ function ReceiptRow({
           testID={`receipt-review-${receipt.id}`}
           style={({ pressed }) => [s.reviewButton, pressed && s.pressed]}
         >
-          <Text style={s.reviewButtonText}>Review</Text>
+          <AppText style={s.reviewButtonText}>Review</AppText>
         </Pressable>
       ) : null}
     </View>
@@ -114,8 +115,8 @@ export default function ReceiptsScreen() {
     <LoadingState label="Loading your receipts…" />
   ) : history.error ? (
     <View style={s.emptyCard} testID="receipts-error">
-      <Text style={s.emptyTitle}>Couldn’t load receipts</Text>
-      <Text style={s.emptyText}>{history.error}</Text>
+      <AppText style={s.emptyTitle}>Couldn’t load receipts</AppText>
+      <AppText style={s.emptyText}>{history.error}</AppText>
       <ActionButton
         label="Try again"
         onPress={history.retry}
@@ -124,17 +125,17 @@ export default function ReceiptsScreen() {
     </View>
   ) : (
     <View style={s.emptyCard} testID="receipts-empty">
-      <Text style={s.emptyEmoji}>🧾</Text>
-      <Text style={s.emptyTitle}>
+      <AppText style={s.emptyEmoji}>🧾</AppText>
+      <AppText style={s.emptyTitle}>
         {filter === "all"
           ? "No receipts yet"
           : `No ${RECEIPT_HISTORY_FILTER_LABELS[filter].toLowerCase()} receipts`}
-      </Text>
-      <Text style={s.emptyText}>
+      </AppText>
+      <AppText style={s.emptyText}>
         {filter === "all"
           ? "Scan a receipt to start your history. You can review it before anything reaches your pantry."
           : "Try a different filter, or scan a new receipt."}
-      </Text>
+      </AppText>
       <ActionButton
         label="Scan receipt"
         onPress={() => router.push("/scan")}
@@ -153,9 +154,9 @@ export default function ReceiptsScreen() {
       testID="receipts-more-error"
     />
   ) : !history.hasMore && history.items.length > 0 ? (
-    <Text style={s.footerNote}>
+    <AppText style={s.footerNote}>
       You’ve reached the start of your receipt history.
-    </Text>
+    </AppText>
   ) : undefined;
 
   return (

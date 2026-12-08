@@ -6,15 +6,16 @@ import {
   Pressable,
   ScrollView,
   StyleSheet,
-  Text,
   TextInput,
   View,
 } from "react-native";
 import { Link } from "expo-router";
 import { SafeAreaView } from "react-native-safe-area-context";
 
+import { AppText } from "../../components/AppText";
 import { useAuth } from "../../context/AuthContext";
-import { colors, radii } from "../../constants/app-theme";
+import { colors, fonts, radii } from "../../constants/app-theme";
+import { LogoWithText } from "@/components/Logos";
 
 const MIN_PASSWORD_LENGTH = 8;
 const MAX_PASSWORD_LENGTH = 128;
@@ -70,27 +71,22 @@ export default function SignUpScreen() {
           keyboardShouldPersistTaps="handled"
           showsVerticalScrollIndicator={false}
         >
-          <View style={styles.brandRow}>
-            <View style={styles.brandMark}>
-              <Text style={styles.brandIcon}>♧</Text>
-            </View>
-            <Text style={styles.brandName}>sprout</Text>
-          </View>
+          <LogoWithText style={styles.logo} />
 
           <View style={styles.hero}>
-            <Text style={styles.heading} accessibilityRole="header">
+            <AppText style={styles.heading} accessibilityRole="header">
               Create your account
-            </Text>
-            <Text style={styles.subtitle}>
+            </AppText>
+            <AppText style={styles.subtitle}>
               Track receipts, pantry, and swaps.
-            </Text>
+            </AppText>
           </View>
 
           <View style={styles.card}>
             <View style={styles.field}>
-              <Text nativeID="sign-up-name-label" style={styles.label}>
+              <AppText nativeID="sign-up-name-label" style={styles.label}>
                 Name
-              </Text>
+              </AppText>
               <TextInput
                 testID="sign-up-name"
                 style={styles.input}
@@ -109,9 +105,9 @@ export default function SignUpScreen() {
             </View>
 
             <View style={styles.field}>
-              <Text nativeID="sign-up-email-label" style={styles.label}>
+              <AppText nativeID="sign-up-email-label" style={styles.label}>
                 Email
-              </Text>
+              </AppText>
               <TextInput
                 testID="sign-up-email"
                 style={styles.input}
@@ -131,9 +127,9 @@ export default function SignUpScreen() {
             </View>
 
             <View style={styles.field}>
-              <Text nativeID="sign-up-password-label" style={styles.label}>
+              <AppText nativeID="sign-up-password-label" style={styles.label}>
                 Password
-              </Text>
+              </AppText>
               <TextInput
                 testID="sign-up-password"
                 style={styles.input}
@@ -150,26 +146,26 @@ export default function SignUpScreen() {
                 onSubmitEditing={handleSubmit}
               />
               {passwordTooShort ? (
-                <Text style={styles.hint}>
+                <AppText style={styles.hint}>
                   Password must be at least {MIN_PASSWORD_LENGTH} characters.
-                </Text>
+                </AppText>
               ) : null}
               {passwordTooLong ? (
-                <Text style={styles.hint}>
+                <AppText style={styles.hint}>
                   Password must be at most {MAX_PASSWORD_LENGTH} characters.
-                </Text>
+                </AppText>
               ) : null}
             </View>
 
             {error ? (
               <View style={styles.errorBanner}>
-                <Text
+                <AppText
                   style={styles.errorText}
                   role="alert"
                   accessibilityLiveRegion="polite"
                 >
                   {error}
-                </Text>
+                </AppText>
               </View>
             ) : null}
 
@@ -187,16 +183,16 @@ export default function SignUpScreen() {
               {pending ? (
                 <ActivityIndicator color={colors.surface} />
               ) : (
-                <Text style={styles.buttonText}>Create account</Text>
+                <AppText style={styles.buttonText}>Create account</AppText>
               )}
             </Pressable>
           </View>
 
           <Link href="/(auth)/sign-in" asChild>
             <Pressable disabled={pending} accessibilityRole="link" hitSlop={8}>
-              <Text style={styles.link}>
+              <AppText style={styles.link}>
                 Already have an account? Sign in
-              </Text>
+              </AppText>
             </Pressable>
           </Link>
         </ScrollView>
@@ -219,29 +215,8 @@ const styles = StyleSheet.create({
     paddingHorizontal: 24,
     paddingVertical: 32,
   },
-  brandRow: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: 10,
+  logo: {
     marginBottom: 24,
-  },
-  brandMark: {
-    width: 40,
-    height: 40,
-    borderRadius: 20,
-    alignItems: "center",
-    justifyContent: "center",
-    backgroundColor: colors.paleGreen,
-  },
-  brandIcon: {
-    fontSize: 22,
-    lineHeight: 26,
-    color: colors.primary,
-  },
-  brandName: {
-    fontSize: 17,
-    color: colors.primary,
-    letterSpacing: -0.2,
   },
   hero: {
     marginBottom: 20,
@@ -285,6 +260,7 @@ const styles = StyleSheet.create({
     backgroundColor: colors.background,
     color: colors.text,
     fontSize: 15,
+    fontFamily: fonts.sans,
   },
   hint: {
     fontSize: 12,

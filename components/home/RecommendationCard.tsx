@@ -4,12 +4,14 @@
  * allergen-safety claims — renders the server copy verbatim.
  */
 
-import { ActivityIndicator, Pressable, Text, View } from "react-native";
+import { ActivityIndicator, Pressable, View } from "react-native";
 
 import { colors } from "../../constants/app-theme";
 import type { CurrentRecommendation } from "../../lib/api/discovery";
 import type { HomeCardError } from "../../hooks/useHomeData";
+import { AppText } from "../AppText";
 import { styles } from "./home.styles";
+import { LogoIcon } from "@/components/Logos";
 
 type RecommendationCardProps = {
   recommendation: CurrentRecommendation["recommendation"];
@@ -29,13 +31,13 @@ export function RecommendationCard({
   const body = loading ? (
     <View style={styles.loadingRow}>
       <ActivityIndicator size="small" color={colors.primary} />
-      <Text style={styles.loadingText}>Finding a small step for you…</Text>
+      <AppText style={styles.loadingText}>Finding a small step for you…</AppText>
     </View>
   ) : error ? (
     <View>
-      <Text style={styles.errorText} role="alert">
+      <AppText style={styles.errorText} role="alert">
         {error.message}
-      </Text>
+      </AppText>
       <Pressable
         style={({ pressed }) => [
           styles.inlineButton,
@@ -45,22 +47,22 @@ export function RecommendationCard({
         accessibilityRole="button"
         accessibilityLabel="Retry loading recommendation"
       >
-        <Text style={styles.inlineButtonText}>Retry</Text>
+        <AppText style={styles.inlineButtonText}>Retry</AppText>
       </Pressable>
     </View>
   ) : recommendation ? (
     <>
       <View style={styles.recommendationTop}>
-        <Text style={styles.leafIcon}>♧</Text>
+        <LogoIcon size={24} />
 
         <View style={styles.recommendationCopy}>
-          <Text style={styles.recommendationTitle}>
+          <AppText style={styles.recommendationTitle}>
             {recommendation.title}
-          </Text>
+          </AppText>
 
-          <Text style={styles.recommendationDescription}>
+          <AppText style={styles.recommendationDescription}>
             {recommendation.description}
-          </Text>
+          </AppText>
         </View>
       </View>
 
@@ -68,23 +70,23 @@ export function RecommendationCard({
         <>
           <View style={styles.divider} />
 
-          <Text style={styles.recommendationDetail}>
+          <AppText style={styles.recommendationDetail}>
             {recommendation.detail}
-          </Text>
+          </AppText>
         </>
       ) : null}
 
-      <Text style={styles.swapLink}>Explore food swaps →</Text>
+      <AppText style={styles.swapLink}>Explore food swaps →</AppText>
     </>
   ) : (
-    <Text style={styles.recommendationDescription}>
+    <AppText style={styles.recommendationDescription}>
       No recommendation yet. After you save a receipt, swap ideas take a few minutes to appear.
-    </Text>
+    </AppText>
   );
 
   return (
     <>
-      <Text style={styles.recommendationHeading}>One small step</Text>
+      <AppText style={styles.recommendationHeading}>One small step</AppText>
 
       {showSwapLink ? (
         <Pressable

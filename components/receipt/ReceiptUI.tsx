@@ -5,14 +5,14 @@ import {
   Pressable,
   ScrollView,
   StyleSheet,
-  Text,
   TextInput,
   View,
   type TextInputProps,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
-import { colors } from "../../constants/app-theme";
+import { colors, fonts } from "../../constants/app-theme";
+import { AppText } from "../AppText";
 
 export function ReceiptPage({ children }: { children: ReactNode }) {
   return (
@@ -64,14 +64,14 @@ export function ReceiptButton({
         (pressed || disabled) && { opacity: 0.5 },
       ]}
     >
-      <Text
+      <AppText
         style={[
           ui.buttonText,
           secondary && { color: colors.primary },
         ]}
       >
         {title}
-      </Text>
+      </AppText>
     </Pressable>
   );
 }
@@ -83,7 +83,7 @@ type FieldProps = TextInputProps & {
 export function ReceiptField({ label, style, ...props }: FieldProps) {
   return (
     <View style={ui.field}>
-      <Text style={ui.label}>{label}</Text>
+      <AppText style={ui.label}>{label}</AppText>
       <TextInput
         {...props}
         accessibilityLabel={props.accessibilityLabel ?? label}
@@ -103,10 +103,6 @@ export const ui = StyleSheet.create({
     padding: 24,
     paddingBottom: 40,
     gap: 16,
-  },
-  brand: {
-    color: colors.primary,
-    fontSize: 17,
   },
   heading: {
     color: colors.text,
@@ -181,6 +177,7 @@ export const ui = StyleSheet.create({
     color: colors.text,
     backgroundColor: colors.background,
     fontSize: 14,
+    fontFamily: fonts.sans,
   },
   link: {
     color: colors.primary,

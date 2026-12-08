@@ -17,18 +17,19 @@ import {
   Pressable,
   RefreshControl,
   StyleSheet,
-  Text,
   TextInput,
   View,
 } from "react-native";
 import { useRouter } from "expo-router";
 import { SafeAreaView } from "react-native-safe-area-context";
 
+import { AppText } from "../../components/AppText";
+import { LogoWithText } from "@/components/Logos";
 import {
   usePantry,
   type PantryRowState,
 } from "../../hooks/usePantry";
-import { colors, radii } from "../../constants/app-theme";
+import { colors, fonts, radii } from "../../constants/app-theme";
 
 export default function PantryScreen() {
   const pantry = usePantry();
@@ -106,30 +107,25 @@ export default function PantryScreen() {
                   accessibilityRole="button"
                   accessibilityLabel="Go back"
                 >
-                  <Text style={styles.backLink}>‹ Back</Text>
+                  <AppText style={styles.backLink}>‹ Back</AppText>
                 </Pressable>
-                <View style={styles.brandRow}>
-                  <View style={styles.brandMark}>
-                    <Text style={styles.brandIcon}>♧</Text>
-                  </View>
-                  <Text style={styles.brandName}>sprout</Text>
-                </View>
+                <LogoWithText size="sm" />
               </View>
 
-              <Text style={styles.heading} accessibilityRole="header">
+              <AppText style={styles.heading} accessibilityRole="header">
                 Pantry
-              </Text>
-              <Text style={styles.subtitle}>
+              </AppText>
+              <AppText style={styles.subtitle}>
                 What you have on hand, kept in sync.
-              </Text>
+              </AppText>
 
               {pantry.error ? (
                 <View style={styles.banner}>
                   <View style={styles.bannerTextWrap}>
-                    <Text style={styles.bannerTitle}>Couldn&apos;t load pantry</Text>
-                    <Text style={styles.error} role="alert">
+                    <AppText style={styles.bannerTitle}>Couldn&apos;t load pantry</AppText>
+                    <AppText style={styles.error} role="alert">
                       {pantry.error}
-                    </Text>
+                    </AppText>
                   </View>
                   <Pressable
                     style={({ pressed }) => [
@@ -140,7 +136,7 @@ export default function PantryScreen() {
                     accessibilityRole="button"
                     accessibilityLabel="Retry loading pantry"
                   >
-                    <Text style={styles.smallButtonText}>Retry</Text>
+                    <AppText style={styles.smallButtonText}>Retry</AppText>
                   </Pressable>
                 </View>
               ) : null}
@@ -153,17 +149,17 @@ export default function PantryScreen() {
                   testID="pantry-loading"
                   color={colors.primary}
                 />
-                <Text style={styles.loadingText}>Loading your pantry…</Text>
+                <AppText style={styles.loadingText}>Loading your pantry…</AppText>
               </View>
             ) : (
               <View style={styles.emptyCard}>
                 <View style={styles.emptyMark}>
-                  <Text style={styles.emptyIcon}>▤</Text>
+                  <AppText style={styles.emptyIcon}>▤</AppText>
                 </View>
-                <Text style={styles.emptyTitle}>Your pantry is empty.</Text>
-                <Text style={styles.emptyBody}>
+                <AppText style={styles.emptyTitle}>Your pantry is empty.</AppText>
+                <AppText style={styles.emptyBody}>
                   Items you confirm from receipts will show up here.
-                </Text>
+                </AppText>
               </View>
             )
           }
@@ -171,7 +167,7 @@ export default function PantryScreen() {
             pantry.loadingMore ? (
               <View style={styles.footer}>
                 <ActivityIndicator size="small" color={colors.primary} />
-                <Text style={styles.footerText}>Loading more…</Text>
+                <AppText style={styles.footerText}>Loading more…</AppText>
               </View>
             ) : undefined
           }
@@ -184,31 +180,31 @@ export default function PantryScreen() {
               >
                 <View style={styles.cardTop}>
                   <View style={styles.itemMark}>
-                    <Text style={styles.itemMarkText}>
+                    <AppText style={styles.itemMarkText}>
                       {row.item.name.slice(0, 1).toUpperCase()}
-                    </Text>
+                    </AppText>
                   </View>
                   <View style={styles.itemInfo}>
-                    <Text style={styles.name}>{row.item.name}</Text>
+                    <AppText style={styles.name}>{row.item.name}</AppText>
                     {row.item.food &&
                     row.item.food.name.trim().toLowerCase() !==
                       row.item.name.trim().toLowerCase() ? (
-                      <Text style={styles.foodName} numberOfLines={1}>
+                      <AppText style={styles.foodName} numberOfLines={1}>
                         {row.item.food.name}
-                      </Text>
+                      </AppText>
                     ) : null}
                     <View style={styles.metaRow}>
                       <View style={styles.qtyBadge}>
-                        <Text style={styles.qtyBadgeText}>
+                        <AppText style={styles.qtyBadgeText}>
                           Qty: {row.item.quantityRemaining}
-                        </Text>
+                        </AppText>
                       </View>
                       {row.item.expiresAt ? (
-                        <Text style={styles.meta}>
+                        <AppText style={styles.meta}>
                           Use by {row.item.expiresAt}
-                        </Text>
+                        </AppText>
                       ) : (
-                        <Text style={styles.meta}>No use-by date</Text>
+                        <AppText style={styles.meta}>No use-by date</AppText>
                       )}
                     </View>
                   </View>
@@ -219,17 +215,17 @@ export default function PantryScreen() {
 
                 {row.error ? (
                   <View style={styles.rowErrorBanner}>
-                    <Text style={styles.rowError} role="alert">
+                    <AppText style={styles.rowError} role="alert">
                       {row.error}
-                    </Text>
+                    </AppText>
                   </View>
                 ) : null}
 
                 {isEditing ? (
                   <View style={styles.editSection}>
-                    <Text style={styles.label}>
+                    <AppText style={styles.label}>
                       Quantity (absolute, e.g. 1.500)
-                    </Text>
+                    </AppText>
                     <TextInput
                       style={styles.input}
                       value={editQty}
@@ -241,9 +237,9 @@ export default function PantryScreen() {
                       selectionColor={colors.primary}
                       testID={`pantry-edit-qty-${row.item.id}`}
                     />
-                    <Text style={styles.label}>
+                    <AppText style={styles.label}>
                       Use-by date (YYYY-MM-DD, blank clears)
-                    </Text>
+                    </AppText>
                     <TextInput
                       style={styles.input}
                       value={editExpiresAt}
@@ -267,7 +263,7 @@ export default function PantryScreen() {
                         accessibilityRole="button"
                         accessibilityLabel={`Save changes to ${row.item.name}`}
                       >
-                        <Text style={styles.buttonText}>Save</Text>
+                        <AppText style={styles.buttonText}>Save</AppText>
                       </Pressable>
                       <Pressable
                         style={({ pressed }) => [
@@ -279,9 +275,9 @@ export default function PantryScreen() {
                         accessibilityRole="button"
                         accessibilityLabel="Cancel editing"
                       >
-                        <Text style={[styles.buttonText, styles.secondaryText]}>
+                        <AppText style={[styles.buttonText, styles.secondaryText]}>
                           Cancel
-                        </Text>
+                        </AppText>
                       </Pressable>
                     </View>
                   </View>
@@ -322,7 +318,7 @@ export default function PantryScreen() {
                         accessibilityRole="button"
                         accessibilityLabel={`Use up quantity of ${row.item.name}`}
                       >
-                        <Text style={styles.buttonText}>Use qty</Text>
+                        <AppText style={styles.buttonText}>Use qty</AppText>
                       </Pressable>
                     </View>
                     <View style={styles.actionRow}>
@@ -338,9 +334,9 @@ export default function PantryScreen() {
                         accessibilityRole="button"
                         accessibilityLabel={`Use up all of ${row.item.name}`}
                       >
-                        <Text style={[styles.buttonText, styles.secondaryText]}>
+                        <AppText style={[styles.buttonText, styles.secondaryText]}>
                           Use all
-                        </Text>
+                        </AppText>
                       </Pressable>
                       <Pressable
                         style={({ pressed }) => [
@@ -354,9 +350,9 @@ export default function PantryScreen() {
                         accessibilityRole="button"
                         accessibilityLabel={`Edit ${row.item.name}`}
                       >
-                        <Text style={[styles.buttonText, styles.secondaryText]}>
+                        <AppText style={[styles.buttonText, styles.secondaryText]}>
                           Edit
-                        </Text>
+                        </AppText>
                       </Pressable>
                       <Pressable
                         style={({ pressed }) => [
@@ -370,9 +366,9 @@ export default function PantryScreen() {
                         accessibilityRole="button"
                         accessibilityLabel={`Remove ${row.item.name}`}
                       >
-                        <Text style={[styles.buttonText, styles.dangerText]}>
+                        <AppText style={[styles.buttonText, styles.dangerText]}>
                           Remove
-                        </Text>
+                        </AppText>
                       </Pressable>
                     </View>
                   </View>
@@ -410,29 +406,6 @@ const styles = StyleSheet.create({
     flexWrap: "wrap",
     gap: 8,
     marginBottom: 24,
-  },
-  brandRow: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: 9,
-  },
-  brandMark: {
-    width: 34,
-    height: 34,
-    borderRadius: 17,
-    alignItems: "center",
-    justifyContent: "center",
-    backgroundColor: colors.paleGreen,
-  },
-  brandIcon: {
-    fontSize: 19,
-    lineHeight: 23,
-    color: colors.primary,
-  },
-  brandName: {
-    fontSize: 16,
-    color: colors.primary,
-    letterSpacing: -0.2,
   },
   backLink: {
     fontSize: 14,
@@ -589,6 +562,7 @@ const styles = StyleSheet.create({
     backgroundColor: colors.background,
     color: colors.text,
     fontSize: 14,
+    fontFamily: fonts.sans,
   },
   qtyInput: {
     flex: 1,

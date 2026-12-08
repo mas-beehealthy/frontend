@@ -1,7 +1,9 @@
-import { Pressable, Text, View } from "react-native";
+import { Pressable, View } from "react-native";
 import { router } from "expo-router";
 
+import { AppText } from "../AppText";
 import { styles } from "./home.styles";
+import { LogoWithText } from "@/components/Logos";
 
 export function HomeHeader() {
   const dateLabel = new Date()
@@ -15,13 +17,10 @@ export function HomeHeader() {
   return (
     <>
       <View style={styles.topRow}>
-        <View style={styles.brand}>
-          <Text style={styles.brandIcon}>♧</Text>
-          <Text style={styles.brandName}>sprout</Text>
-        </View>
+        <LogoWithText size="sm" />
 
         <View style={styles.headerActions}>
-          <Text style={styles.date}>{dateLabel}</Text>
+          <AppText style={styles.date}>{dateLabel}</AppText>
 
           {/* Keep account preferences reachable from the dashboard. */}
           <Pressable
@@ -29,22 +28,17 @@ export function HomeHeader() {
             accessibilityLabel="Profile, account preferences"
             hitSlop={12}
             onPress={() => router.push("/profile")}
-            style={({ pressed }) => [
-              styles.profileLink,
-              pressed && styles.profileLinkPressed,
-            ]}
+            style={({ pressed }) => [styles.profileLink, pressed && styles.profileLinkPressed]}
             testID="home-profile-link"
           >
-            <Text style={styles.profileLinkText}>Profile</Text>
+            <AppText style={styles.profileLinkText}>Profile</AppText>
           </Pressable>
         </View>
       </View>
 
-      <Text style={styles.heading}>A fresh perspective.</Text>
+      <AppText style={styles.heading}>A fresh perspective.</AppText>
 
-      <Text style={styles.subtitle}>
-        Little grocery choices. A healthier routine.
-      </Text>
+      <AppText style={styles.subtitle}>Little grocery choices. A healthier routine.</AppText>
     </>
   );
 }

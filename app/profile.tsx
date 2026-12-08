@@ -8,13 +8,13 @@ import {
   ScrollView,
   StyleSheet,
   Switch,
-  Text,
   TextInput,
   View,
 } from "react-native";
 import { useRouter } from "expo-router";
 import { SafeAreaView } from "react-native-safe-area-context";
 
+import { AppText } from "../components/AppText";
 import { useAuth } from "../context/AuthContext";
 import { useAppData } from "../context/AppDataContext";
 import {
@@ -28,7 +28,7 @@ import {
   type UserSubscription,
 } from "../lib/api/pantry";
 import { confirmAction } from "../lib/confirm-action";
-import { colors, radii } from "../constants/app-theme";
+import { colors, fonts, radii } from "../constants/app-theme";
 
 function splitList(value: string): string[] {
   return value
@@ -214,35 +214,35 @@ export default function ProfileScreen() {
               accessibilityRole="button"
               accessibilityLabel="Go back"
             >
-              <Text style={styles.backLink}>‹ Back</Text>
+              <AppText style={styles.backLink}>‹ Back</AppText>
             </Pressable>
             <View style={styles.brandRow}>
               <View style={styles.brandMark}>
-                <Text style={styles.brandIcon}>♧</Text>
+                <AppText style={styles.brandIcon}>♧</AppText>
               </View>
-              <Text style={styles.brandName}>sprout</Text>
+              <AppText style={styles.brandName}>sprout</AppText>
             </View>
           </View>
 
-          <Text style={styles.heading} accessibilityRole="header">
+          <AppText style={styles.heading} accessibilityRole="header">
             Profile
-          </Text>
-          <Text style={styles.subtitle}>Your details and food preferences.</Text>
+          </AppText>
+          <AppText style={styles.subtitle}>Your details and food preferences.</AppText>
 
           {loading ? (
             <View style={styles.stateCard}>
               <ActivityIndicator testID="profile-loading" color={colors.primary} />
-              <Text style={styles.stateText}>Loading your profile…</Text>
+              <AppText style={styles.stateText}>Loading your profile…</AppText>
             </View>
           ) : error ? (
             <View style={[styles.stateCard, styles.errorCard]}>
               <View style={styles.stateMark}>
-                <Text style={styles.stateMarkText}>!</Text>
+                <AppText style={styles.stateMarkText}>!</AppText>
               </View>
-              <Text style={styles.stateTitle}>Something went wrong</Text>
-              <Text style={styles.stateError} role="alert">
+              <AppText style={styles.stateTitle}>Something went wrong</AppText>
+              <AppText style={styles.stateError} role="alert">
                 {error}
-              </Text>
+              </AppText>
               <Pressable
                 style={({ pressed }) => [
                   styles.button,
@@ -253,32 +253,32 @@ export default function ProfileScreen() {
                 accessibilityRole="button"
                 accessibilityLabel="Retry loading profile"
               >
-                <Text style={styles.buttonText}>Try again</Text>
+                <AppText style={styles.buttonText}>Try again</AppText>
               </Pressable>
             </View>
           ) : user ? (
             <>
               <View style={styles.card}>
                 <View style={styles.cardHeader}>
-                  <Text style={styles.cardTitle}>Account</Text>
+                  <AppText style={styles.cardTitle}>Account</AppText>
                   <View style={styles.lockBadge}>
-                    <Text style={styles.lockBadgeText}>Read only</Text>
+                    <AppText style={styles.lockBadgeText}>Read only</AppText>
                   </View>
                 </View>
 
                 <View style={styles.identityRow}>
                   <View style={styles.avatar}>
-                    <Text style={styles.avatarText}>{initial}</Text>
+                    <AppText style={styles.avatarText}>{initial}</AppText>
                   </View>
                   <View style={styles.identityText}>
-                    <Text style={styles.label}>Name</Text>
-                    <Text style={styles.name} testID="profile-name">
+                    <AppText style={styles.label}>Name</AppText>
+                    <AppText style={styles.name} testID="profile-name">
                       {user.name}
-                    </Text>
-                    <Text style={[styles.label, styles.emailLabel]}>Email</Text>
-                    <Text style={styles.email} testID="profile-email">
+                    </AppText>
+                    <AppText style={[styles.label, styles.emailLabel]}>Email</AppText>
+                    <AppText style={styles.email} testID="profile-email">
                       {user.email}
-                    </Text>
+                    </AppText>
                   </View>
                 </View>
 
@@ -293,35 +293,38 @@ export default function ProfileScreen() {
                   onPress={() => void handleSignOut()}
                   accessibilityRole="button"
                   accessibilityLabel="Sign out"
-                  accessibilityState={{ disabled: signingOut, busy: signingOut }}
+                  accessibilityState={{
+                    disabled: signingOut,
+                    busy: signingOut,
+                  }}
                 >
-                  <Text style={styles.resetButtonText}>
+                  <AppText style={styles.resetButtonText}>
                     {signingOut ? "Signing out…" : "Sign out"}
-                  </Text>
+                  </AppText>
                 </Pressable>
               </View>
 
               <View style={styles.card}>
                 <View style={styles.cardHeader}>
-                  <Text style={styles.cardTitle}>Plan</Text>
+                  <AppText style={styles.cardTitle}>Plan</AppText>
                   <View style={[styles.lockBadge, subscription?.active && styles.paidBadge]}>
-                    <Text
+                    <AppText
                       style={[styles.lockBadgeText, subscription?.active && styles.paidBadgeText]}
                       testID="profile-plan"
                     >
                       {subscription?.active ? "Paid" : "Free"}
-                    </Text>
+                    </AppText>
                   </View>
                 </View>
-                <Text style={styles.planDetail}>
+                <AppText style={styles.planDetail}>
                   {subscription?.active ? "Your paid plan is active." : "You are on the free plan."}
-                </Text>
+                </AppText>
                 <View style={styles.planRow}>
                   <View style={styles.planCopy}>
-                    <Text style={styles.planLabel}>Active subscription</Text>
-                    <Text style={styles.planHint}>
+                    <AppText style={styles.planLabel}>Active subscription</AppText>
+                    <AppText style={styles.planHint}>
                       Development switch. Turning this on does not charge you.
-                    </Text>
+                    </AppText>
                   </View>
                   <Switch
                     value={subscription?.active ?? false}
@@ -336,21 +339,23 @@ export default function ProfileScreen() {
                     testID="profile-subscription"
                   />
                 </View>
-                {subscriptionSaving ? <Text style={styles.planHint}>Updating plan…</Text> : null}
+                {subscriptionSaving ? (
+                  <AppText style={styles.planHint}>Updating plan…</AppText>
+                ) : null}
                 {subscriptionError ? (
                   <View style={styles.saveErrorBanner}>
-                    <Text style={styles.saveErrorText} role="alert">
+                    <AppText style={styles.saveErrorText} role="alert">
                       {subscriptionError}
-                    </Text>
+                    </AppText>
                   </View>
                 ) : null}
               </View>
 
               <View style={styles.card}>
-                <Text style={styles.cardTitle}>Preferences</Text>
+                <AppText style={styles.cardTitle}>Preferences</AppText>
 
                 <View style={styles.field}>
-                  <Text style={styles.label}>Timezone</Text>
+                  <AppText style={styles.label}>Timezone</AppText>
                   <TextInput
                     style={styles.input}
                     value={timezone}
@@ -365,7 +370,7 @@ export default function ProfileScreen() {
                 </View>
 
                 <View style={styles.field}>
-                  <Text style={styles.label}>Dietary preferences (comma-separated)</Text>
+                  <AppText style={styles.label}>Dietary preferences (comma-separated)</AppText>
                   <TextInput
                     style={styles.input}
                     value={dietary}
@@ -380,7 +385,7 @@ export default function ProfileScreen() {
                 </View>
 
                 <View style={styles.field}>
-                  <Text style={styles.label}>Excluded ingredients (comma-separated)</Text>
+                  <AppText style={styles.label}>Excluded ingredients (comma-separated)</AppText>
                   <TextInput
                     style={styles.input}
                     value={excluded}
@@ -395,25 +400,25 @@ export default function ProfileScreen() {
                 </View>
 
                 <View style={styles.fixedNote}>
-                  <Text style={styles.fixed}>
+                  <AppText style={styles.fixed}>
                     Currency USD · Language English (US) — these stay fixed.
-                  </Text>
+                  </AppText>
                 </View>
 
                 {saveError ? (
                   <View style={styles.saveErrorBanner}>
-                    <Text style={styles.saveErrorText} role="alert">
+                    <AppText style={styles.saveErrorText} role="alert">
                       {saveError}
-                    </Text>
+                    </AppText>
                   </View>
                 ) : null}
 
                 {saved ? (
                   <View style={styles.savedBanner}>
-                    <Text style={styles.savedCheck}>✓</Text>
-                    <Text style={styles.saved} testID="profile-saved">
+                    <AppText style={styles.savedCheck}>✓</AppText>
+                    <AppText style={styles.saved} testID="profile-saved">
                       Profile saved.
-                    </Text>
+                    </AppText>
                   </View>
                 ) : null}
 
@@ -432,10 +437,10 @@ export default function ProfileScreen() {
                   {saving ? (
                     <View style={styles.savingRow}>
                       <ActivityIndicator size="small" color={colors.surface} />
-                      <Text style={styles.buttonText}>Saving…</Text>
+                      <AppText style={styles.buttonText}>Saving…</AppText>
                     </View>
                   ) : (
-                    <Text style={styles.buttonText}>Save</Text>
+                    <AppText style={styles.buttonText}>Save</AppText>
                   )}
                 </Pressable>
 
@@ -451,17 +456,17 @@ export default function ProfileScreen() {
                   accessibilityRole="button"
                   accessibilityLabel="Reset preferences to defaults"
                 >
-                  <Text style={styles.resetButtonText}>Reset preferences</Text>
+                  <AppText style={styles.resetButtonText}>Reset preferences</AppText>
                 </Pressable>
               </View>
             </>
           ) : (
             <View style={styles.stateCard}>
               <View style={styles.stateMark}>
-                <Text style={styles.stateMarkText}>♧</Text>
+                <AppText style={styles.stateMarkText}>♧</AppText>
               </View>
-              <Text style={styles.stateTitle}>Not signed in</Text>
-              <Text style={styles.stateText}>Sign in to view your profile.</Text>
+              <AppText style={styles.stateTitle}>Not signed in</AppText>
+              <AppText style={styles.stateText}>Sign in to view your profile.</AppText>
             </View>
           )}
         </ScrollView>
@@ -657,6 +662,7 @@ const styles = StyleSheet.create({
     backgroundColor: colors.background,
     color: colors.text,
     fontSize: 14,
+    fontFamily: fonts.sans,
   },
   fixedNote: {
     paddingHorizontal: 14,

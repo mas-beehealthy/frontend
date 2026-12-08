@@ -21,11 +21,11 @@ import {
   RefreshControl,
   ScrollView,
   StyleSheet,
-  Text,
   View,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
+import { AppText } from "../../components/AppText";
 import {
   ActionButton,
   InlineNotice,
@@ -100,11 +100,11 @@ export default function ReceiptDetailScreen() {
       {!receiptId ? (
         <View style={s.content}>
           <View style={s.emptyCard} testID="receipt-invalid">
-            <Text style={s.emptyTitle}>Receipt unavailable</Text>
-            <Text style={s.emptyText}>
+            <AppText style={s.emptyTitle}>Receipt unavailable</AppText>
+            <AppText style={s.emptyText}>
               This link is missing a receipt id. Open your history to pick a
               receipt.
-            </Text>
+            </AppText>
             <ActionButton
               variant="secondary"
               label="Back to receipts"
@@ -117,13 +117,13 @@ export default function ReceiptDetailScreen() {
       ) : detail.error || !resource ? (
         <View style={s.content}>
           <View style={s.emptyCard} testID="receipt-error">
-            <Text style={s.emptyTitle}>
+            <AppText style={s.emptyTitle}>
               {detail.notFound ? "Receipt not available" : "Couldn’t open receipt"}
-            </Text>
-            <Text style={s.emptyText}>
+            </AppText>
+            <AppText style={s.emptyText}>
               {detail.error ??
                 "This receipt could not be loaded. Try again in a moment."}
-            </Text>
+            </AppText>
             {!detail.notFound ? (
               <ActionButton
                 label="Try again"
@@ -155,31 +155,31 @@ export default function ReceiptDetailScreen() {
         >
           <View style={s.card}>
             <View style={s.rowTop}>
-              <Text style={s.storeName} numberOfLines={2}>
+              <AppText style={s.storeName} numberOfLines={2}>
                 {resource.draft.store.trim() || "Receipt"}
-              </Text>
-              <Text style={s.total}>{total}</Text>
+              </AppText>
+              <AppText style={s.total}>{total}</AppText>
             </View>
-            <Text style={s.meta}>
+            <AppText style={s.meta}>
               {resource.draft.date
                 ? formatDateOnly(resource.draft.date)
                 : "Date unavailable"}{" "}
               · {resource.draft.items.length}{" "}
               {resource.draft.items.length === 1 ? "item" : "items"}
-            </Text>
+            </AppText>
             <ReceiptStatusBadge status={resource.status} />
-            {meta ? <Text style={[s.meta, local.detailText]}>{meta.detail}</Text> : null}
+            {meta ? <AppText style={[s.meta, local.detailText]}>{meta.detail}</AppText> : null}
 
             {resource.status === "processing" ? (
               <View style={local.monitorRow}>
                 {detail.monitoring ? (
                   <ActivityIndicator size="small" color={colors.primary} />
                 ) : null}
-                <Text style={local.monitorText}>
+                <AppText style={local.monitorText}>
                   {detail.monitoring
                     ? "Checking whether processing finished…"
                     : "Status checks are paused."}
-                </Text>
+                </AppText>
                 {!detail.monitoring ? (
                   <Pressable
                     onPress={detail.checkStatus}
@@ -187,7 +187,7 @@ export default function ReceiptDetailScreen() {
                     accessibilityLabel="Check receipt status"
                     hitSlop={8}
                   >
-                    <Text style={s.noticeButtonText}>Check status</Text>
+                    <AppText style={s.noticeButtonText}>Check status</AppText>
                   </Pressable>
                 ) : null}
               </View>
@@ -243,19 +243,19 @@ export default function ReceiptDetailScreen() {
               />
             ) : null}
             {isReadOnlyReceipt(resource.status) ? (
-              <Text style={local.readOnlyNote}>
+              <AppText style={local.readOnlyNote}>
                 Read-only · confirmed receipts can’t be edited. Edit your pantry
                 to change these items.
-              </Text>
+              </AppText>
             ) : null}
           </View>
 
-          <Text style={s.sectionTitle}>Original receipt</Text>
+          <AppText style={s.sectionTitle}>Original receipt</AppText>
           <View style={s.card}>
             {detail.imageLoading ? (
               <View style={s.imagePlaceholder}>
                 <ActivityIndicator size="small" color={colors.primary} />
-                <Text style={s.imagePlaceholderText}>Preparing image…</Text>
+                <AppText style={s.imagePlaceholderText}>Preparing image…</AppText>
               </View>
             ) : detail.image ? (
               <Image
@@ -267,10 +267,10 @@ export default function ReceiptDetailScreen() {
               />
             ) : (
               <View style={s.imagePlaceholder}>
-                <Text style={s.imagePlaceholderText}>
+                <AppText style={s.imagePlaceholderText}>
                   {detail.imageError ??
                     "No original image is stored for this receipt."}
-                </Text>
+                </AppText>
                 {detail.imageRetryable ? (
                   <ActionButton
                     variant="secondary"
@@ -282,48 +282,48 @@ export default function ReceiptDetailScreen() {
             )}
           </View>
 
-          <Text style={s.sectionTitle}>Line items</Text>
+          <AppText style={s.sectionTitle}>Line items</AppText>
           <View style={s.card}>
             {resource.draft.items.length === 0 ? (
-              <Text style={s.emptyText}>
+              <AppText style={s.emptyText}>
                 No line items were captured for this receipt.
-              </Text>
+              </AppText>
             ) : (
               resource.draft.items.map((item) => (
                 <View key={item.id} style={s.itemRow}>
                   <View style={s.itemText}>
-                    <Text style={s.itemName} numberOfLines={2}>
+                    <AppText style={s.itemName} numberOfLines={2}>
                       {item.name.trim() || "Unnamed item"}
-                    </Text>
+                    </AppText>
                     <ItemChip
                       chip={receiptItemChip(item, resource.status === "confirmed")}
                     />
                   </View>
-                  <Text style={s.itemQuantity}>
+                  <AppText style={s.itemQuantity}>
                     ×{formatQuantityDisplay(item.quantity) || "1"}
-                  </Text>
-                  <Text style={s.itemTotal}>
+                  </AppText>
+                  <AppText style={s.itemTotal}>
                     {item.lineTotal.trim()
                       ? formatMoneyTotal(item.lineTotal)
                       : "—"}
-                  </Text>
+                  </AppText>
                 </View>
               ))
             )}
             <View style={s.totalRow}>
-              <Text style={s.totalLabel}>Receipt total</Text>
-              <Text style={s.totalValue}>{total}</Text>
+              <AppText style={s.totalLabel}>Receipt total</AppText>
+              <AppText style={s.totalValue}>{total}</AppText>
             </View>
           </View>
 
           {resource.warnings.length > 0 ? (
             <>
-              <Text style={s.sectionTitle}>Review notes</Text>
+              <AppText style={s.sectionTitle}>Review notes</AppText>
               <View style={s.card}>
                 {resource.warnings.map((warning, index) => (
                   <View key={`${index}-${warning}`} style={s.warningRow}>
-                    <Text style={s.warningBullet}>•</Text>
-                    <Text style={s.warningText}>{warning}</Text>
+                    <AppText style={s.warningBullet}>•</AppText>
+                    <AppText style={s.warningText}>{warning}</AppText>
                   </View>
                 ))}
               </View>
@@ -349,10 +349,10 @@ export default function ReceiptDetailScreen() {
                   testID="receipt-delete"
                 />
                 {resource.status === "confirmed" ? (
-                  <Text style={local.deleteHint}>
+                  <AppText style={local.deleteHint}>
                     Deleting this confirmed receipt also removes its items from
                     your pantry.
-                  </Text>
+                  </AppText>
                 ) : null}
               </>
             ) : null}

@@ -13,11 +13,11 @@ import {
   Pressable,
   RefreshControl,
   ScrollView,
-  Text,
   View,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
+import { AppText } from "../../components/AppText";
 import { BasketSummary } from "../../components/home/BasketSummary";
 import { HomeHeader } from "../../components/home/HomeHeader";
 import { LatestReceiptCard } from "../../components/home/LatestReceiptCard";
@@ -104,7 +104,7 @@ export default function HomeScreen() {
               pressed && styles.primaryButtonPressed,
             ]}
           >
-            <Text style={styles.primaryButtonText}>Scan receipt</Text>
+            <AppText style={styles.primaryButtonText}>Scan receipt</AppText>
           </Pressable>
         </View>
 
@@ -121,18 +121,18 @@ export default function HomeScreen() {
           onPress={() => router.push("/swaps")}
         />
 
-        <Text style={styles.disclaimer}>
+        <AppText style={styles.disclaimer}>
           Estimates from purchases, not food eaten. These patterns don’t
           diagnose nutrient deficiencies.
-        </Text>
+        </AppText>
 
         {home.lastSuccessAt ? (
-          <Text style={styles.syncNote}>
+          <AppText style={styles.syncNote}>
             {`Updated ${new Date(home.lastSuccessAt).toLocaleTimeString("en-US", {
               hour: "numeric",
               minute: "2-digit",
             })}`}
-          </Text>
+          </AppText>
         ) : null}
       </ScrollView>
     </SafeAreaView>

@@ -4,7 +4,7 @@
  */
 
 import { useState } from "react";
-import { Modal, Platform, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
+import { Modal, Platform, Pressable, ScrollView, StyleSheet, View } from "react-native";
 import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
 import { Lucide } from "@react-native-vector-icons/lucide";
 
@@ -12,6 +12,7 @@ import { colors } from "../../constants/app-theme";
 import { itemReviewChip } from "../../lib/receipt-workflow";
 import type { FoodSummary } from "../../types/api";
 import type { ReceiptFormItem } from "../../types/receipt";
+import { AppText } from "../AppText";
 import { ReceiptButton, ReceiptField, ui } from "../receipt/ReceiptUI";
 import { FoodPicker } from "./FoodPicker";
 import { ItemChip } from "./ItemChip";
@@ -73,9 +74,9 @@ function EditorContent({
     <SafeAreaProvider>
       <SafeAreaView style={styles.page} edges={["top", "bottom", "left", "right"]}>
         <View style={styles.header}>
-          <Text style={[ui.title, styles.flex]}>{canEdit ? "Edit item" : "Item"}</Text>
+          <AppText style={[ui.title, styles.flex]}>{canEdit ? "Edit item" : "Item"}</AppText>
           <Pressable accessibilityRole="button" onPress={onClose} hitSlop={10}>
-            <Text style={ui.link}>Done</Text>
+            <AppText style={ui.link}>Done</AppText>
           </Pressable>
         </View>
 
@@ -106,19 +107,19 @@ function EditorContent({
 
           <View style={styles.foodCard}>
             <View style={ui.row}>
-              <Text style={ui.label}>Food</Text>
+              <AppText style={ui.label}>Food</AppText>
               <ItemChip chip={chip} />
             </View>
             {food ? (
               <View style={styles.food}>
-                <Text style={ui.title}>{food.name}</Text>
-                <Text style={ui.muted}>{capitalize(food.category)}</Text>
+                <AppText style={ui.title}>{food.name}</AppText>
+                <AppText style={ui.muted}>{capitalize(food.category)}</AppText>
               </View>
             ) : (
-              <Text style={ui.text}>{foodCopy}</Text>
+              <AppText style={ui.text}>{foodCopy}</AppText>
             )}
             {chip.kind === "confirm" ? (
-              <Text style={ui.muted}>We think this is the right food. Confirm it or pick another.</Text>
+              <AppText style={ui.muted}>We think this is the right food. Confirm it or pick another.</AppText>
             ) : null}
             {canEdit ? (
               <View style={styles.actions}>
@@ -132,20 +133,20 @@ function EditorContent({
                 />
                 {item.foodId ? (
                   <Pressable accessibilityRole="button" onPress={onClearFood}>
-                    <Text style={ui.link}>Clear</Text>
+                    <AppText style={ui.link}>Clear</AppText>
                   </Pressable>
                 ) : null}
               </View>
             ) : null}
             {canEdit && item.foodId ? (
-              <Text style={ui.muted}>Changing the receipt text clears the linked food.</Text>
+              <AppText style={ui.muted}>Changing the receipt text clears the linked food.</AppText>
             ) : null}
           </View>
 
           {canEdit && canRemove ? (
             <Pressable accessibilityRole="button" onPress={onRemove} style={styles.remove}>
               <Lucide name="trash-2" size={16} color={colors.muted} />
-              <Text style={[ui.link, styles.removeText]}>Remove this line</Text>
+              <AppText style={[ui.link, styles.removeText]}>Remove this line</AppText>
             </Pressable>
           ) : null}
         </ScrollView>

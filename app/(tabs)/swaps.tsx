@@ -16,11 +16,12 @@ import {
   Pressable,
   RefreshControl,
   StyleSheet,
-  Text,
   View,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
+import { AppText } from "../../components/AppText";
+import { LogoWithText } from "@/components/Logos";
 import { useSwaps, type SwapCardState } from "../../hooks/useSwaps";
 import { SwapCard } from "../../components/swaps/SwapCard";
 import { organizeSuggestedSwaps } from "../../components/swaps/swap-list";
@@ -163,13 +164,13 @@ export default function SwapsScreen() {
         }
         ListHeaderComponent={
           <View style={styles.header}>
-            <Text style={styles.brand}>♧ sprout</Text>
+            <LogoWithText size="sm" />
 
             <View>
-              <Text style={styles.heading}>Small swaps.</Text>
-              <Text style={styles.subtitle}>
+              <AppText style={styles.heading}>Small swaps.</AppText>
+              <AppText style={styles.subtitle}>
                 Fresh ideas for your next grocery run.
-              </Text>
+              </AppText>
             </View>
 
             <View style={styles.tabs} accessibilityRole="tablist">
@@ -189,7 +190,7 @@ export default function SwapsScreen() {
                     }}
                     style={[styles.tab, selected && styles.activeTab]}
                   >
-                    <Text
+                    <AppText
                       numberOfLines={1}
                       style={[
                         styles.tabLabel,
@@ -197,26 +198,26 @@ export default function SwapsScreen() {
                       ]}
                     >
                       {label}
-                    </Text>
+                    </AppText>
                   </Pressable>
                 );
               })}
             </View>
 
             <View style={styles.notice}>
-              <Text style={styles.note}>
+              <AppText style={styles.note}>
                 From items in your pantry · Comparisons are general, not verified
                 product matches.
-              </Text>
+              </AppText>
             </View>
 
             {swaps.error ? (
               <View style={styles.errorCard}>
-                <Text style={styles.errorTitle}>Couldn’t load swaps</Text>
+                <AppText style={styles.errorTitle}>Couldn’t load swaps</AppText>
 
-                <Text style={styles.errorBody} role="alert">
+                <AppText style={styles.errorBody} role="alert">
                   {swaps.error}
-                </Text>
+                </AppText>
 
                 <Pressable
                   accessibilityRole="button"
@@ -227,7 +228,7 @@ export default function SwapsScreen() {
                     pressed && styles.retryButtonPressed,
                   ]}
                 >
-                  <Text style={styles.retryButtonLabel}>Try again</Text>
+                  <AppText style={styles.retryButtonLabel}>Try again</AppText>
                 </Pressable>
               </View>
             ) : null}
@@ -243,14 +244,14 @@ export default function SwapsScreen() {
                     pressed && styles.pressed,
                   ]}
                 >
-                  <Text style={styles.backToSuggestedLabel}>‹ All swaps</Text>
+                  <AppText style={styles.backToSuggestedLabel}>‹ All swaps</AppText>
                 </Pressable>
-                <Text style={styles.relatedHeading}>
+                <AppText style={styles.relatedHeading}>
                   More swaps for {selectedFood}
-                </Text>
-                <Text style={styles.relatedDescription}>
+                </AppText>
+                <AppText style={styles.relatedDescription}>
                   Compare other suggestions for this pantry food.
-                </Text>
+                </AppText>
               </View>
             ) : null}
           </View>
@@ -259,14 +260,14 @@ export default function SwapsScreen() {
           swaps.loading ? (
             <View style={styles.loadingCard} testID="swaps-loading">
               <ActivityIndicator color={colors.primary} />
-              <Text style={styles.loadingLabel}>Finding swaps…</Text>
+              <AppText style={styles.loadingLabel}>Finding swaps…</AppText>
             </View>
           ) : swaps.error ? undefined : tab === "suggested" &&
             selectedFood !== null ? (
             <View style={styles.emptyState}>
-              <Text style={styles.emptyTitle}>
+              <AppText style={styles.emptyTitle}>
                 No more swaps for {selectedFood}.
-              </Text>
+              </AppText>
               <Pressable
                 accessibilityRole="button"
                 accessibilityLabel="Back to suggested swaps"
@@ -276,9 +277,9 @@ export default function SwapsScreen() {
                   pressed && styles.pressed,
                 ]}
               >
-                <Text style={styles.backToSuggestedLabel}>
+                <AppText style={styles.backToSuggestedLabel}>
                   Back to suggested swaps
-                </Text>
+                </AppText>
               </Pressable>
             </View>
           ) : (
@@ -288,21 +289,21 @@ export default function SwapsScreen() {
               {tab === "suggested" && swaps.generating ? (
                 <ActivityIndicator color={colors.primary} />
               ) : null}
-              <Text style={styles.emptyTitle}>{emptyCopy.title}</Text>
+              <AppText style={styles.emptyTitle}>{emptyCopy.title}</AppText>
 
-              <Text style={styles.emptyDescription}>
+              <AppText style={styles.emptyDescription}>
                 {emptyCopy.description}
-              </Text>
+              </AppText>
             </View>
           )
         }
         renderItem={({ item: card }) => renderSwapCard(card)}
         ListFooterComponent={
           tab === "suggested" ? undefined : (
-            <Text style={styles.footer}>
+            <AppText style={styles.footer}>
               Saved and dismissed swaps stay with your account. Restore a dismissed
               swap to see it in Suggested again.
-            </Text>
+            </AppText>
           )
         }
       />
@@ -361,10 +362,6 @@ const styles = StyleSheet.create({
     width: "100%",
     maxWidth: 480,
     alignSelf: "center",
-  },
-  brand: {
-    color: colors.primary,
-    fontSize: 17,
   },
   heading: {
     color: colors.text,

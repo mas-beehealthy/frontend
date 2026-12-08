@@ -12,12 +12,12 @@ import {
   ActivityIndicator,
   Pressable,
   StyleSheet,
-  Text,
   View,
 } from "react-native";
 
 import { colors, radii } from "../../constants/app-theme";
 import type { SwapSuggestion, SwapVariant } from "../../types/swaps";
+import { AppText } from "../AppText";
 import { getSwapExplanation, parseSwapStats } from "./swap-stats";
 
 export type SwapCardActions = {
@@ -78,21 +78,21 @@ export function SwapCard({
       <View style={styles.card}>
         <View style={styles.swapRow}>
           <View style={styles.itemColumn}>
-            <Text style={styles.label}>YOURS</Text>
-            <Text style={styles.originalName}>{swap.originalItem}</Text>
+            <AppText style={styles.label}>YOURS</AppText>
+            <AppText style={styles.originalName}>{swap.originalItem}</AppText>
           </View>
-          <Text style={styles.arrow} accessible={false}>
+          <AppText style={styles.arrow} accessible={false}>
             →
-          </Text>
+          </AppText>
           <View style={[styles.itemColumn, styles.alternative]}>
-            <Text style={styles.label}>TRY INSTEAD</Text>
-            <Text style={styles.itemName}>{swap.suggestedItem}</Text>
+            <AppText style={styles.label}>TRY INSTEAD</AppText>
+            <AppText style={styles.itemName}>{swap.suggestedItem}</AppText>
           </View>
         </View>
 
         {suggested && (stats.length > 0 || swap.benefit) ? (
           <View style={styles.reasonSection}>
-            <Text style={styles.sectionTitle}>Why consider it</Text>
+            <AppText style={styles.sectionTitle}>Why consider it</AppText>
             {stats.length ? (
               <View style={styles.statsSection}>
                 <View style={styles.divider} />
@@ -100,14 +100,14 @@ export function SwapCard({
                   const direction = stat.toValue > stat.fromValue ? "↑" : "↓";
                   return (
                     <View key={stat.label} style={styles.statRow}>
-                      <Text numberOfLines={1} style={styles.statLabel}>
+                      <AppText numberOfLines={1} style={styles.statLabel}>
                         {stat.label}
-                      </Text>
-                      <Text style={styles.statOldValue}>{stat.from}</Text>
-                      <Text style={styles.statArrow} accessible={false}>
+                      </AppText>
+                      <AppText style={styles.statOldValue}>{stat.from}</AppText>
+                      <AppText style={styles.statArrow} accessible={false}>
                         →
-                      </Text>
-                      <Text
+                      </AppText>
+                      <AppText
                         numberOfLines={1}
                         style={[
                           styles.statNewValue,
@@ -115,8 +115,8 @@ export function SwapCard({
                         ]}
                       >
                         {stat.to}
-                      </Text>
-                      <Text
+                      </AppText>
+                      <AppText
                         style={[
                           styles.statDirection,
                           stat.improvement && styles.statImproved,
@@ -124,38 +124,38 @@ export function SwapCard({
                         accessible={false}
                       >
                         {direction}
-                      </Text>
+                      </AppText>
                     </View>
                   );
                 })}
               </View>
             ) : (
-              <Text style={styles.body}>{swap.benefit}</Text>
+              <AppText style={styles.body}>{swap.benefit}</AppText>
             )}
           </View>
         ) : null}
 
         {suggested && explanation ? (
           <View style={styles.reasonSection}>
-            <Text style={styles.sectionTitle}>Why it fits</Text>
-            <Text style={styles.body}>{explanation}</Text>
+            <AppText style={styles.sectionTitle}>Why it fits</AppText>
+            <AppText style={styles.body}>{explanation}</AppText>
           </View>
         ) : null}
 
         {error ? (
-          <Text style={styles.error} role="alert">
+          <AppText style={styles.error} role="alert">
             {error}
-          </Text>
+          </AppText>
         ) : null}
 
         {pending ? (
           <View style={styles.pendingRow} testID={`swap-pending-${swap.id}`}>
             <ActivityIndicator size="small" color={colors.primary} />
-            <Text style={styles.pendingLabel}>Updating…</Text>
+            <AppText style={styles.pendingLabel}>Updating…</AppText>
           </View>
         ) : null}
 
-        <Text style={styles.caption}>Per 100g · OpenNutrition</Text>
+        <AppText style={styles.caption}>Per 100g · OpenNutrition</AppText>
 
         {suggested ? (
           <View style={styles.actions}>
@@ -172,7 +172,7 @@ export function SwapCard({
                   pending && styles.disabled,
                 ]}
               >
-                <Text style={styles.saveButtonLabel}>Save swap</Text>
+                <AppText style={styles.saveButtonLabel}>Save swap</AppText>
               </Pressable>
             ) : null}
 
@@ -185,13 +185,13 @@ export function SwapCard({
                 onPress={onDismiss}
                 style={[styles.textButton, pending && styles.disabled]}
               >
-                <Text style={styles.textButtonLabel}>Dismiss</Text>
+                <AppText style={styles.textButtonLabel}>Dismiss</AppText>
               </Pressable>
             ) : null}
           </View>
         ) : variant === "saved" ? (
           <View style={styles.actions}>
-            <Text style={styles.savedLabel}>✓ Saved</Text>
+            <AppText style={styles.savedLabel}>✓ Saved</AppText>
 
             {onRestore ? (
               <Pressable
@@ -202,13 +202,13 @@ export function SwapCard({
                 onPress={onRestore}
                 style={[styles.textButton, pending && styles.disabled]}
               >
-                <Text style={styles.textButtonLabel}>Remove</Text>
+                <AppText style={styles.textButtonLabel}>Remove</AppText>
               </Pressable>
             ) : null}
           </View>
         ) : (
           <View style={styles.actions}>
-            <Text style={styles.dismissedLabel}>Dismissed</Text>
+            <AppText style={styles.dismissedLabel}>Dismissed</AppText>
 
             {onRestore ? (
               <Pressable
@@ -223,7 +223,7 @@ export function SwapCard({
                   pending && styles.disabled,
                 ]}
               >
-                <Text style={styles.restoreButtonLabel}>Restore</Text>
+                <AppText style={styles.restoreButtonLabel}>Restore</AppText>
               </Pressable>
             ) : null}
           </View>
@@ -240,9 +240,9 @@ export function SwapCard({
             pressed && styles.pressed,
           ]}
         >
-          <Text style={styles.relatedButtonLabel}>
+          <AppText style={styles.relatedButtonLabel}>
             See {relatedCount} more swaps →
-          </Text>
+          </AppText>
         </Pressable>
       ) : null}
     </View>

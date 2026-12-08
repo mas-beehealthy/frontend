@@ -1,9 +1,10 @@
-import { Pressable, StyleSheet, Text, View } from "react-native";
+import { Pressable, StyleSheet, View } from "react-native";
 import { Lucide } from "@react-native-vector-icons/lucide";
 
 import { colors } from "../../constants/app-theme";
 import { itemReviewChip } from "../../lib/receipt-workflow";
 import type { ReceiptFormItem } from "../../types/receipt";
+import { AppText } from "../AppText";
 import { ui } from "../receipt/ReceiptUI";
 import { ItemChip } from "./ItemChip";
 
@@ -29,16 +30,16 @@ export function ItemRow({
     >
       <View style={styles.main}>
         <View style={ui.row}>
-          <Text style={[ui.text, styles.name]} numberOfLines={2}>
+          <AppText style={[ui.text, styles.name]} numberOfLines={2}>
             {name}
-          </Text>
-          <Text style={ui.text}>{item.lineTotal ? `$${item.lineTotal}` : "—"}</Text>
+          </AppText>
+          <AppText style={ui.text}>{item.lineTotal ? `$${item.lineTotal}` : "—"}</AppText>
         </View>
         <View style={styles.meta}>
           <ItemChip chip={chip} />
-          {chip.kind === "confirm" ? <Text style={styles.hint}>Confirm or change</Text> : null}
+          {chip.kind === "confirm" ? <AppText style={styles.hint}>Confirm or change</AppText> : null}
           {item.quantity && item.quantity !== "1" ? (
-            <Text style={ui.muted}>Qty {item.quantity}</Text>
+            <AppText style={ui.muted}>Qty {item.quantity}</AppText>
           ) : null}
         </View>
       </View>

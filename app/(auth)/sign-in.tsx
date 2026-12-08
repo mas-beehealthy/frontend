@@ -6,15 +6,16 @@ import {
   Pressable,
   ScrollView,
   StyleSheet,
-  Text,
   TextInput,
   View,
 } from "react-native";
 import { Link } from "expo-router";
 import { SafeAreaView } from "react-native-safe-area-context";
 
+import { AppText } from "../../components/AppText";
 import { useAuth } from "../../context/AuthContext";
-import { colors, radii } from "../../constants/app-theme";
+import { colors, fonts, radii } from "../../constants/app-theme";
+import { LogoWithText } from "@/components/Logos";
 
 /**
  * Email/password sign-in. No forgot-password UI: password reset email
@@ -53,27 +54,20 @@ export default function SignInScreen() {
           keyboardShouldPersistTaps="handled"
           showsVerticalScrollIndicator={false}
         >
-          <View style={styles.brandRow}>
-            <View style={styles.brandMark}>
-              <Text style={styles.brandIcon}>♧</Text>
-            </View>
-            <Text style={styles.brandName}>sprout</Text>
-          </View>
+          <LogoWithText style={styles.logo} />
 
           <View style={styles.hero}>
-            <Text style={styles.heading} accessibilityRole="header">
+            <AppText style={styles.heading} accessibilityRole="header">
               Welcome back
-            </Text>
-            <Text style={styles.subtitle}>
-              Sign in to your BeeHealthy account.
-            </Text>
+            </AppText>
+            <AppText style={styles.subtitle}>Sign in to your BeeHealthy account.</AppText>
           </View>
 
           <View style={styles.card}>
             <View style={styles.field}>
-              <Text nativeID="sign-in-email-label" style={styles.label}>
+              <AppText nativeID="sign-in-email-label" style={styles.label}>
                 Email
-              </Text>
+              </AppText>
               <TextInput
                 testID="sign-in-email"
                 style={styles.input}
@@ -93,9 +87,9 @@ export default function SignInScreen() {
             </View>
 
             <View style={styles.field}>
-              <Text nativeID="sign-in-password-label" style={styles.label}>
+              <AppText nativeID="sign-in-password-label" style={styles.label}>
                 Password
-              </Text>
+              </AppText>
               <TextInput
                 testID="sign-in-password"
                 style={styles.input}
@@ -115,13 +109,9 @@ export default function SignInScreen() {
 
             {error ? (
               <View style={styles.errorBanner}>
-                <Text
-                  style={styles.errorText}
-                  role="alert"
-                  accessibilityLiveRegion="polite"
-                >
+                <AppText style={styles.errorText} role="alert" accessibilityLiveRegion="polite">
                   {error}
-                </Text>
+                </AppText>
               </View>
             ) : null}
 
@@ -139,14 +129,14 @@ export default function SignInScreen() {
               {pending ? (
                 <ActivityIndicator color={colors.surface} />
               ) : (
-                <Text style={styles.buttonText}>Sign in</Text>
+                <AppText style={styles.buttonText}>Sign in</AppText>
               )}
             </Pressable>
           </View>
 
           <Link href="/(auth)/sign-up" asChild>
             <Pressable disabled={pending} accessibilityRole="link" hitSlop={8}>
-              <Text style={styles.link}>No account yet? Create one</Text>
+              <AppText style={styles.link}>No account yet? Create one</AppText>
             </Pressable>
           </Link>
         </ScrollView>
@@ -169,29 +159,8 @@ const styles = StyleSheet.create({
     paddingHorizontal: 24,
     paddingVertical: 32,
   },
-  brandRow: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: 10,
+  logo: {
     marginBottom: 28,
-  },
-  brandMark: {
-    width: 40,
-    height: 40,
-    borderRadius: 20,
-    alignItems: "center",
-    justifyContent: "center",
-    backgroundColor: colors.paleGreen,
-  },
-  brandIcon: {
-    fontSize: 22,
-    lineHeight: 26,
-    color: colors.primary,
-  },
-  brandName: {
-    fontSize: 17,
-    color: colors.primary,
-    letterSpacing: -0.2,
   },
   hero: {
     marginBottom: 22,
@@ -235,6 +204,7 @@ const styles = StyleSheet.create({
     backgroundColor: colors.background,
     color: colors.text,
     fontSize: 15,
+    fontFamily: fonts.sans,
   },
   errorBanner: {
     paddingHorizontal: 14,

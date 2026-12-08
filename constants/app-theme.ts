@@ -14,3 +14,13 @@ export const radii = {
   card: 24,
   button: 24,
 };
+
+/**
+ * Family name the Inter faces are registered under by `useFonts` in
+ * `app/_layout.tsx`. `components/AppText.tsx` applies it to every text node;
+ * set it anywhere else that renders text without `AppText` (`TextInput`
+ * styles, the tab bar's label style).
+ */
+export const fonts = {
+  sans: "Inter",
+};

@@ -1,8 +1,9 @@
-import { StyleSheet, Text, View } from "react-native";
+import { StyleSheet, View } from "react-native";
 import { Lucide } from "@react-native-vector-icons/lucide";
 
 import { colors } from "../../constants/app-theme";
 import type { ItemReviewChip } from "../../lib/receipt-workflow";
+import { AppText } from "../AppText";
 
 const CHECK_BACKGROUND = "#F2E8D8";
 const CHECK_TEXT = "#7A5A24";
@@ -13,9 +14,9 @@ export function ItemChip({ chip }: { chip: ItemReviewChip }) {
   return (
     <View style={[styles.chip, { backgroundColor: tone.background }]}>
       <Lucide name={tone.icon} size={12} color={tone.text} />
-      <Text style={[styles.label, { color: tone.text }]} numberOfLines={1}>
+      <AppText style={[styles.label, { color: tone.text }]} numberOfLines={1}>
         {chip.label}
-      </Text>
+      </AppText>
     </View>
   );
 }

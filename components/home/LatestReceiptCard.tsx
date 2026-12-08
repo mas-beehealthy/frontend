@@ -3,10 +3,11 @@
  * totals, per-card failure isolation with inline retry.
  */
 
-import { ActivityIndicator, Pressable, Text, View } from "react-native";
+import { ActivityIndicator, Pressable, View } from "react-native";
 
 import { colors } from "../../constants/app-theme";
 import type { HomeCardError, LatestReceipt } from "../../hooks/useHomeData";
+import { AppText } from "../AppText";
 import { styles } from "./home.styles";
 
 type LatestReceiptCardProps = {
@@ -38,23 +39,23 @@ export function LatestReceiptCard({
         accessible
         accessibilityLabel="Grocery illustration"
       >
-        <Text style={styles.groceryEmoji}>🥬</Text>
-        <Text style={styles.groceryEmojiSmall}>🍌</Text>
+        <AppText style={styles.groceryEmoji}>🥬</AppText>
+        <AppText style={styles.groceryEmojiSmall}>🍌</AppText>
       </View>
 
       <View style={styles.receiptContent}>
-        <Text style={styles.eyebrow}>LATEST GROCERY RUN</Text>
+        <AppText style={styles.eyebrow}>LATEST GROCERY RUN</AppText>
 
         {loading ? (
           <View style={styles.loadingRow}>
             <ActivityIndicator size="small" color={colors.primary} />
-            <Text style={styles.loadingText}>Checking your receipts…</Text>
+            <AppText style={styles.loadingText}>Checking your receipts…</AppText>
           </View>
         ) : error ? (
           <View>
-            <Text style={styles.errorText} role="alert">
+            <AppText style={styles.errorText} role="alert">
               {error.message}
-            </Text>
+            </AppText>
             <Pressable
               style={({ pressed }) => [
                 styles.inlineButton,
@@ -64,7 +65,7 @@ export function LatestReceiptCard({
               accessibilityRole="button"
               accessibilityLabel="Retry loading latest receipt"
             >
-              <Text style={styles.inlineButtonText}>Retry</Text>
+              <AppText style={styles.inlineButtonText}>Retry</AppText>
             </Pressable>
           </View>
         ) : receipt ? (
@@ -79,26 +80,26 @@ export function LatestReceiptCard({
               pressed && styles.pressedOpacity,
             ]}
           >
-            <Text style={styles.storeName}>{receipt.store}</Text>
+            <AppText style={styles.storeName}>{receipt.store}</AppText>
 
-            <Text style={styles.receiptMeta}>
+            <AppText style={styles.receiptMeta}>
               {receipt.dateLabel ? `${receipt.dateLabel} · ` : ""}
               {receipt.itemCount} {receipt.itemCount === 1 ? "item" : "items"}
               {` · ${receipt.totalText}`}
-            </Text>
+            </AppText>
 
             <View style={styles.statusBadge}>
-              <Text style={styles.statusText}>{statusLabel(receipt.status)}</Text>
+              <AppText style={styles.statusText}>{statusLabel(receipt.status)}</AppText>
             </View>
 
-            <Text style={styles.receiptDetailsHint}>View details ›</Text>
+            <AppText style={styles.receiptDetailsHint}>View details ›</AppText>
           </Pressable>
         ) : (
-          <Text style={styles.receiptMeta}>
+          <AppText style={styles.receiptMeta}>
             {isFirstScan
               ? "Scan your first receipt to see it here."
               : "No confirmed receipts yet."}
-          </Text>
+          </AppText>
         )}
       </View>
 
@@ -113,7 +114,7 @@ export function LatestReceiptCard({
             pressed && styles.pressedOpacity,
           ]}
         >
-          <Text style={styles.historyLinkText}>View receipt history</Text>
+          <AppText style={styles.historyLinkText}>View receipt history</AppText>
         </Pressable>
     </View>
   );

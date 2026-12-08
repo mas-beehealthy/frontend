@@ -2,11 +2,18 @@ import { useEffect } from "react";
 import { ActivityIndicator, Platform, StyleSheet, View } from "react-native";
 import { SplashScreen, Stack, usePathname, useRouter, useSegments } from "expo-router";
 import { StatusBar } from "expo-status-bar";
+import { useFonts } from "expo-font";
+// Import per face so unused Inter faces are not bundled.
+import { Inter_400Regular } from "@expo-google-fonts/inter/400Regular";
+import { Inter_500Medium } from "@expo-google-fonts/inter/500Medium";
+import { Inter_600SemiBold } from "@expo-google-fonts/inter/600SemiBold";
+import { Inter_700Bold } from "@expo-google-fonts/inter/700Bold";
+import { Inter_800ExtraBold } from "@expo-google-fonts/inter/800ExtraBold";
 
 import { AuthProvider, useAuth } from "../context/AuthContext";
 import { AppDataProvider, useAppData } from "../context/AppDataContext";
 import { ReceiptProvider } from "../context/ReceiptContext";
-import { colors } from "../constants/app-theme";
+import { colors, fonts } from "../constants/app-theme";
 import { getAuthCookie } from "../lib/auth-client";
 import { configureTransport } from "../lib/api/client";
 import { getPageTitle } from "../lib/web-metadata";
@@ -105,6 +112,23 @@ function WebPageTitle() {
 }
 
 export default function RootLayout() {
+  const [fontsLoaded, fontError] = useFonts([
+    {
+      fontFamily: fonts.sans,
+      fontDefinitions: [
+        { path: Inter_400Regular, weight: 400 },
+        { path: Inter_500Medium, weight: 500 },
+        { path: Inter_600SemiBold, weight: 600 },
+        { path: Inter_700Bold, weight: 700 },
+        { path: Inter_800ExtraBold, weight: 800 },
+      ],
+    },
+  ]);
+
+  // Let AuthGate release the splash after both fonts and auth are ready.
+  // Continue with fallback fonts if the load fails.
+  if (!fontsLoaded && !fontError) return null;
+
   return (
     <AuthProvider>
       <AppDataProvider>

@@ -3,12 +3,13 @@
  * available pantry rows only — never confirmed spending.
  */
 
-import { ActivityIndicator, Pressable, Text, View } from "react-native";
+import { ActivityIndicator, Pressable, View } from "react-native";
 import { Link } from "expo-router";
 
 import { colors } from "../../constants/app-theme";
 import type { HomeCardError } from "../../hooks/useHomeData";
 import type { BasketSummary as BasketSummaryData } from "../../lib/api/pantry";
+import { AppText } from "../AppText";
 import { styles } from "./home.styles";
 
 type BasketSummaryProps = {
@@ -40,7 +41,7 @@ export function BasketSummary({ basket, loading, error }: BasketSummaryProps) {
         accessibilityRole="button"
         accessibilityLabel="Open pantry"
       >
-        <Text style={styles.pantryLinkButtonText}>Open pantry →</Text>
+        <AppText style={styles.pantryLinkButtonText}>Open pantry →</AppText>
       </Pressable>
     </Link>
   );
@@ -48,26 +49,26 @@ export function BasketSummary({ basket, loading, error }: BasketSummaryProps) {
   return (
     <>
       <View style={styles.sectionHeader}>
-        <Text style={styles.sectionTitle}>What’s in your pantry</Text>
+        <AppText style={styles.sectionTitle}>What’s in your pantry</AppText>
 
-        <Text style={styles.sectionMeta}>
+        <AppText style={styles.sectionMeta}>
           {receiptCount > 0
             ? `Last ${receiptCount} ${receiptCount === 1 ? "receipt" : "receipts"}`
             : "Available now"}
-        </Text>
+        </AppText>
       </View>
 
       <View style={styles.basketCard} testID="home-basket-summary">
         {loading ? (
           <View style={styles.loadingRow}>
             <ActivityIndicator size="small" color={colors.primary} />
-            <Text style={styles.loadingText}>Loading your pantry…</Text>
+            <AppText style={styles.loadingText}>Loading your pantry…</AppText>
           </View>
         ) : error ? (
           <View>
-            <Text style={styles.errorText} role="alert">
+            <AppText style={styles.errorText} role="alert">
               {error.message}
-            </Text>
+            </AppText>
             <Pressable
               style={({ pressed }) => [
                 styles.inlineButton,
@@ -77,21 +78,21 @@ export function BasketSummary({ basket, loading, error }: BasketSummaryProps) {
               accessibilityRole="button"
               accessibilityLabel="Retry loading basket summary"
             >
-              <Text style={styles.inlineButtonText}>Retry</Text>
+              <AppText style={styles.inlineButtonText}>Retry</AppText>
             </Pressable>
           </View>
         ) : categories.length === 0 ? (
           <>
-            <Text style={styles.basketFootnote}>
+            <AppText style={styles.basketFootnote}>
               Your pantry is empty for now. Scan a receipt and the food you keep
               shows up here.
-            </Text>
+            </AppText>
           </>
         ) : (
           <>
             {categories.map((category) => (
               <View key={category.id} style={styles.categoryRow}>
-                <Text style={styles.categoryLabel}>{category.label}</Text>
+                <AppText style={styles.categoryLabel}>{category.label}</AppText>
 
                 <View
                   style={styles.progressTrack}
@@ -106,14 +107,14 @@ export function BasketSummary({ basket, loading, error }: BasketSummaryProps) {
                   />
                 </View>
 
-                <Text style={styles.categoryCount}>{category.count}</Text>
+                <AppText style={styles.categoryCount}>{category.count}</AppText>
               </View>
             ))}
 
-            <Text style={styles.basketFootnote}>
+            <AppText style={styles.basketFootnote}>
               {itemCount} {itemCount === 1 ? "item" : "items"} available ·
               grouped by food type
-            </Text>
+            </AppText>
           </>
         )}
         {pantryLink}

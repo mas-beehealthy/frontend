@@ -1,8 +1,8 @@
 import { useState } from "react";
-import { Text } from "react-native";
 import { router } from "expo-router";
 
 import { useReceipt } from "../../context/ReceiptContext";
+import { AppText } from "../AppText";
 import { ReceiptButton, ReceiptCard, ui } from "./ReceiptUI";
 
 /** Explicit escape hatch for unreadable retry metadata, never a local success. */
@@ -15,11 +15,11 @@ export function PendingConfirmRecovery() {
 
   return (
     <ReceiptCard>
-      <Text style={ui.title}>Check your previous save</Text>
-      <Text style={ui.text}>
+      <AppText style={ui.title}>Check your previous save</AppText>
+      <AppText style={ui.text}>
         A previous confirmation may already have reached the backend. Check receipt history before
         starting again. If retry confirmation is available, use it to safely retry the same save.
-      </Text>
+      </AppText>
       <ReceiptButton
         title="Check receipt history"
         secondary
@@ -34,11 +34,11 @@ export function PendingConfirmRecovery() {
         />
       ) : (
         <>
-          <Text style={ui.text}>
+          <AppText style={ui.text}>
             Clearing only removes this device’s pending retry record. It does not delete or undo
             anything on the backend. Saving the same receipt again could create a duplicate. Continue
             only after checking your history.
-          </Text>
+          </AppText>
           <ReceiptButton
             title={clearing ? "Clearing retry record…" : "I checked history — clear pending retry"}
             disabled={isBusy || clearing}

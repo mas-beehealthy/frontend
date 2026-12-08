@@ -11,7 +11,6 @@ import {
   Pressable,
   ScrollView,
   StyleSheet,
-  Text,
   View,
 } from "react-native";
 
@@ -21,6 +20,7 @@ import {
   receiptStatusMeta,
   type ReceiptStatusTone,
 } from "../../lib/api/receipt-history";
+import { AppText } from "../AppText";
 
 const TONES: Record<ReceiptStatusTone, { background: string; text: string }> = {
   positive: { background: colors.paleGreen, text: colors.primary },
@@ -38,9 +38,9 @@ export function ReceiptStatusBadge({ status }: { status: ReceiptStatus }) {
       style={[receiptStyles.badge, { backgroundColor: tone.background }]}
       accessibilityLabel={`Status: ${meta.label}`}
     >
-      <Text style={[receiptStyles.badgeText, { color: tone.text }]}>
+      <AppText style={[receiptStyles.badgeText, { color: tone.text }]}>
         {meta.label}
-      </Text>
+      </AppText>
     </View>
   );
 }
@@ -67,13 +67,13 @@ export function ScreenHeader({
             pressed && receiptStyles.backButtonPressed,
           ]}
         >
-          <Text style={receiptStyles.backGlyph}>‹</Text>
+          <AppText style={receiptStyles.backGlyph}>‹</AppText>
         </Pressable>
-        <Text style={receiptStyles.headerTitle} numberOfLines={1}>
+        <AppText style={receiptStyles.headerTitle} numberOfLines={1}>
           {title}
-        </Text>
+        </AppText>
       </View>
-      {subtitle ? <Text style={receiptStyles.headerSubtitle}>{subtitle}</Text> : null}
+      {subtitle ? <AppText style={receiptStyles.headerSubtitle}>{subtitle}</AppText> : null}
     </View>
   );
 }
@@ -100,12 +100,12 @@ export function InlineNotice({
       ]}
       testID={testID}
     >
-      <Text
+      <AppText
         style={receiptStyles.noticeText}
         role={isError ? "alert" : undefined}
       >
         {message}
-      </Text>
+      </AppText>
       {actionLabel && onAction ? (
         <Pressable
           onPress={onAction}
@@ -117,7 +117,7 @@ export function InlineNotice({
             pressed && receiptStyles.pressed,
           ]}
         >
-          <Text style={receiptStyles.noticeButtonText}>{actionLabel}</Text>
+          <AppText style={receiptStyles.noticeButtonText}>{actionLabel}</AppText>
         </Pressable>
       ) : null}
     </View>
@@ -163,7 +163,7 @@ export function ActionButton({
           color={variant === "primary" ? colors.surface : colors.primary}
         />
       ) : (
-        <Text
+        <AppText
           style={[
             receiptStyles.actionText,
             variant === "primary" && receiptStyles.actionPrimaryText,
@@ -172,7 +172,7 @@ export function ActionButton({
           ]}
         >
           {label}
-        </Text>
+        </AppText>
       )}
     </Pressable>
   );
@@ -212,14 +212,14 @@ export function FilterChips<T extends string>({
               pressed && receiptStyles.pressed,
             ]}
           >
-            <Text
+            <AppText
               style={[
                 receiptStyles.chipText,
                 active && receiptStyles.chipTextActive,
               ]}
             >
               {labels[option]}
-            </Text>
+            </AppText>
           </Pressable>
         );
       })}
@@ -231,7 +231,7 @@ export function LoadingState({ label }: { label: string }) {
   return (
     <View style={receiptStyles.loading} accessibilityRole="progressbar">
       <ActivityIndicator size="small" color={colors.primary} />
-      <Text style={receiptStyles.loadingText}>{label}</Text>
+      <AppText style={receiptStyles.loadingText}>{label}</AppText>
     </View>
   );
 }
