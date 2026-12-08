@@ -8,16 +8,19 @@
     "scheme": "beehealthy",
     "userInterfaceStyle": "automatic",
     "ios": {
+      "bundleIdentifier": "com.beehealthy.app",
       "supportsTablet": true
     },
     "android": {
+      "package": "com.beehealthy.app",
       "adaptiveIcon": {
         "backgroundColor": "#E6F4FE",
         "foregroundImage": "./assets/images/android-icon-foreground.png",
         "backgroundImage": "./assets/images/android-icon-background.png",
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
       },
-      "predictiveBackGestureEnabled": false
+      "predictiveBackGestureEnabled": false,
+      "permissions": ["android.permission.CAMERA"]
     },
     "web": {
       "output": "static",
@@ -33,7 +36,7 @@
           "resizeMode": "contain",
           "backgroundColor": "#ffffff",
           "dark": {
-            "backgroundColor": "#000000"
+            "backgroundColor": "#18181b"
           }
         }
       ],
