@@ -156,7 +156,7 @@ export default function ReceiptsScreen() {
     <Text style={s.footerNote}>
       You’ve reached the start of your receipt history.
     </Text>
-  ) : null;
+  ) : undefined;
 
   return (
     <SafeAreaView style={s.safeArea} edges={["top", "left", "right"]}>

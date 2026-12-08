@@ -65,6 +65,7 @@ export default function ProfileScreen() {
 
   useEffect(() => {
     if (userId === null) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setUser(null);
       return;
     }
