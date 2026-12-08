@@ -10,7 +10,10 @@
     "web": "expo start --web",
     "lint": "expo lint",
     "typecheck": "tsc --noEmit",
-    "test": "node --import ./test/support/register.mjs --test test/*.test.ts"
+    "test": "node --import ./test/support/register.mjs --test test/*.test.ts",
+    "test:ui:web": "playwright test",
+    "test:ui:web:record": "playwright codegen --target playwright-test --viewport-size=390,844 http://127.0.0.1:4173",
+    "test:ui:web:serve": "node e2e/web/serve.mjs"
   },
   "dependencies": {
     "@better-auth/expo": "1.7.10",
