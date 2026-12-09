@@ -103,3 +103,4 @@ appears before public release.
 See `../docs/README.md` for the cross-repository code map, API contracts,
 receipt recovery, and live validation boundaries. Account deletion, recipes,
 meal logging, and persistent offline drafts are not implemented capabilities.
+See `../frontend-integration-plan.md` for contract details and the live acceptance checklist. Account deletion, meal logging, and persistent offline drafts are not implemented backend capabilities. Recipe suggestions are limited to users with an active subscription.
